@@ -14,7 +14,7 @@ Private credentials and internal bridges are stripped out so any developer can m
 
 1. **Direct WebRTC + hardware AEC** — Browser opens a direct WebRTC stream to ElevenLabs Conversational AI via short-lived signed tokens, enabling full-duplex barge-in without headphones.
 2. **Standing warm workers** — Pre-spawned resident workers execute tool calls with zero cold-start latency.
-3. **84-connector hub-and-spoke tools** — Read-only connectors execute inline; outward sends and spend stay behind explicit approval gates.
+3. **80+ connector hub-and-spoke tools** — Read-only connectors execute inline; outward sends and spend stay behind explicit approval gates.
 4. **Spoken specialist mode switching** — Launching from the Input Engine dock morphs the Three-Bar Pulse icon in-place into the pulsing orb with active screen context preloaded in under a second.
 5. **Quiet-moment late-result delivery** — Background runs inject finished results during quiet pauses while connected, or land in Memory Hub after hang-up.
 
