@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./icon-512.png" />
+    <title>Live Voice Assistant | Mohammed KM</title>
+    <meta
+      name="description"
+      content="Direct browser-to-ElevenLabs WebRTC Voice Assistant with hardware AEC, instant barge-in, standing warm workers, 84-connector tool access, spoken specialist switching, and a borderless liquid-silver WebGL2 orb."
+    />
+    <meta property="og:title" content="Live Voice Assistant | Mohammed KM" />
+    <meta
+      property="og:description"
+      content="Direct browser-to-ElevenLabs WebRTC Voice Assistant with hardware AEC, instant barge-in, standing warm workers, 84-connector tool access, and a borderless liquid-silver WebGL2 orb."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="./secnav.js" defer></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./showcase.css" />
+  </head>
+  <body>
+    <div id="root">
+      <div class="page-shell">
+        <header class="mkm-topbar">
+          <div class="mkm-topbar-inner">
+            <div class="mkm-brand">
+              <span aria-hidden="true" class="mkm-brand-mark">
+                <img alt="" height="28" src="./favicon.svg" width="28" style="border-radius: 7px;" />
+              </span>
+              <span class="mkm-brand-name">Live Voice Assistant</span>
+            </div>
+            <a aria-label="View all projects" class="mkm-topbar-projects" href="https://www.mohammed-km.in/projects">
+              <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 16 16" width="14">
+                <rect height="4.5" rx="1" width="4.5" x="2" y="2"></rect>
+                <rect height="4.5" rx="1" width="4.5" x="9.5" y="2"></rect>
+                <rect height="4.5" rx="1" width="4.5" x="2" y="9.5"></rect>
+                <rect height="4.5" rx="1" width="4.5" x="9.5" y="9.5"></rect>
+              </svg>
+              <span>Projects</span>
+            </a>
+          </div>
+          <nav aria-label="Page sections" class="mkm-secnav">
+            <div class="mkm-secnav-inner">
+              <div class="mkm-secnav-track">
+                <span aria-hidden="true" class="mkm-secnav-slider"></span>
+                <div aria-label="Live Voice Assistant views" class="voice-section-tabs" role="tablist">
+                  <button aria-controls="panel-prototype" aria-current="location" aria-selected="true" class="mkm-secnav-link is-active" id="tab-prototype" role="tab" tabindex="0" type="button">Orb Prototype</button>
+                  <button aria-controls="panel-architecture" aria-selected="false" class="mkm-secnav-link" id="tab-architecture" role="tab" tabindex="-1" type="button">Architecture</button>
+                  <button aria-controls="panel-code" aria-selected="false" class="mkm-secnav-link" id="tab-code" role="tab" tabindex="-1" type="button">Open-Source Code</button>
+                </div>
+                <a class="mkm-secnav-link" href="#connected-tools">Connected Tools</a>
+                <a class="mkm-secnav-link" href="#open-source">GitHub Repo</a>
+              </div>
+            </div>
+          </nav>
+        </header>
+
+        <main class="main-content">
+          <section aria-labelledby="hero-heading" class="hero">
+            <div class="hero-row">
+              <div class="hero-text">
+                <h1 class="hero-title" id="hero-heading">Live Voice Assistant</h1>
+                <p class="hero-subtitle">
+                  Direct browser-to-ElevenLabs Conversational AI over WebRTC with hardware acoustic echo cancellation, instant barge-in, standing warm workers, 84-connector hub-and-spoke tool access, spoken specialist mode switching, and late-result delivery — wrapped in a zero-button borderless liquid-silver WebGL2 orb.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 1: Interactive Orb Prototype -->
+          <section aria-labelledby="tab-prototype" class="workspace" id="panel-prototype" role="tabpanel">
+            <div class="lva-proto-grid">
+              <div class="lva-stage-card" aria-label="Interactive WebGL2 liquid-silver orb stage">
+                <div class="lva-stage-ambient"></div>
+                <div class="lva-stage-top">
+                  <span class="lva-status-pill">
+                    <span class="lva-status-dot" id="orb-dot"></span>
+                    <span id="orb-state-label">Idle · tap orb to connect</span>
+                  </span>
+                  <span id="orb-surface-badge">Memory</span>
+                </div>
+
+                <div class="lva-orb-wrap is-idle" id="orb-wrap" role="button" tabindex="0" aria-label="Toggle live voice orb">
+                  <canvas id="orb-canvas"></canvas>
+                </div>
+
+                <div class="lva-toast" id="orb-toast" aria-live="polite">
+                  <strong>Three-Bar Pulse -> Liquid-Silver Orb</strong>
+                  Tap the sphere to start a simulated WebRTC session, switch specialist apps, or test barge-in.
+                </div>
+              </div>
+
+              <div class="lva-side">
+                <div class="editorial-card">
+                  <div class="card-label-row">
+                    <span class="mono-label">Voice State &amp; Barge-In</span>
+                    <span class="mono-hint">WebGL2 shader live</span>
+                  </div>
+                  <div class="lva-pill-row" role="group" aria-label="Simulate orb voice mode">
+                    <button type="button" class="lva-pill" data-mode="idle" aria-pressed="true">Idle</button>
+                    <button type="button" class="lva-pill" data-mode="listening" aria-pressed="false">Listening (Mic)</button>
+                    <button type="button" class="lva-pill" data-mode="speaking" aria-pressed="false">Speaking (AI)</button>
+                    <button type="button" class="lva-pill" data-mode="thinking" aria-pressed="false">Warm Worker Tool</button>
+                  </div>
+                  <div class="lva-pill-row" style="margin-top: 10px;">
+                    <button type="button" class="lva-pill" id="btn-barge-in">Simulate Instant Barge-In</button>
+                    <button type="button" class="lva-pill" id="btn-late-result">Deliver Late Result</button>
+                  </div>
+                </div>
+
+                <div class="editorial-card">
+                  <div class="card-label-row">
+                    <span class="mono-label">Spoken Specialist Mode Switching</span>
+                    <span class="mono-hint">Preloads active app context</span>
+                  </div>
+                  <p class="card-explain" style="margin: 0 0 10px 0;">
+                    Opening Voice from any app (or saying "switch to Build") swaps the specialist briefing in under a second without covering the workspace.
+                  </p>
+                  <div class="lva-pill-row" role="group" aria-label="Active specialist surface">
+                    <button type="button" class="lva-pill" data-app="memory" aria-pressed="true">Memory</button>
+                    <button type="button" class="lva-pill" data-app="research" aria-pressed="false">Research</button>
+                    <button type="button" class="lva-pill" data-app="build" aria-pressed="false">Build</button>
+                    <button type="button" class="lva-pill" data-app="network" aria-pressed="false">Network</button>
+                    <button type="button" class="lva-pill" data-app="operations" aria-pressed="false">Operations</button>
+                    <button type="button" class="lva-pill" data-app="health" aria-pressed="false">Health</button>
+                  </div>
+                </div>
+
+                <div class="lva-metrics">
+                  <div class="lva-metric">
+                    <span class="lva-metric-k">Transport</span>
+                    <span class="lva-metric-v">WebRTC + AEC</span>
+                  </div>
+                  <div class="lva-metric">
+                    <span class="lva-metric-k">Tool Hub</span>
+                    <span class="lva-metric-v">84 Connectors</span>
+                  </div>
+                  <div class="lva-metric">
+                    <span class="lva-metric-k">Workers</span>
+                    <span class="lva-metric-v">Standing Warm</span>
+                  </div>
+                </div>
+
+                <div class="editorial-card">
+                  <div class="card-label-row">
+                    <span class="mono-label">Session Event Trace</span>
+                    <span class="mono-hint">Live pipeline</span>
+                  </div>
+                  <ul class="lva-trace" id="lva-trace" aria-live="polite"></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 2: Architecture -->
+          <section aria-labelledby="tab-architecture" class="workspace" hidden id="panel-architecture" role="tabpanel">
+            <div class="lva-arch-grid">
+              <article class="lva-arch-card">
+                <h3>1. Direct WebRTC + Hardware AEC</h3>
+                <p>The browser opens a direct WebRTC audio stream to ElevenLabs Conversational AI using a short-lived signed token. Browser hardware acoustic echo cancellation enables true full-duplex barge-in on speakers without headphones.</p>
+              </article>
+              <article class="lva-arch-card">
+                <h3>2. Standing Warm Workers</h3>
+                <p>A pre-spawned warm CLI/API worker stays resident in memory on the cloud node. When a spoken request needs real tool execution, the bridge routes straight into the warm worker with zero cold-start lag.</p>
+              </article>
+              <article class="lva-arch-card">
+                <h3>3. 84-Connector Hub &amp; Spoke</h3>
+                <p>Read-only connectors (Calendar, Gmail, Drive, Keep, Notion, WhatsApp history, market data, research APIs) execute immediately. Outward sends, payments, and destructive actions remain gated behind explicit owner approval.</p>
+              </article>
+              <article class="lva-arch-card">
+                <h3>4. Spoken Specialist Switching</h3>
+                <p>When launched from the Input Engine dock inside any web app, the Three-Bar Pulse icon morphs in-place into the live orb with that screen's compact specialist briefing preloaded — never covering the workspace.</p>
+              </article>
+              <article class="lva-arch-card">
+                <h3>5. Quiet-Moment Late Results</h3>
+                <p>Long-running background jobs never interrupt active speech. Results queue and inject cleanly during the next quiet window while connected, or land in Memory Hub if the session has already ended.</p>
+              </article>
+              <article class="lva-arch-card">
+                <h3>6. Zero-Button Obsidian-Chrome UI</h3>
+                <p>A custom WebGL2 fBm fluid shader renders a borderless glowing liquid-silver sphere on deep obsidian (#050608). One tap toggles the session; the Three-Bar Pulse signature icon anchors both the PWA and Input Engine.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Panel 3: Open-Source Code -->
+          <section aria-labelledby="tab-code" class="workspace" hidden id="panel-code" role="tabpanel">
+            <div style="display: grid; gap: 18px;">
+              <div class="lva-icon-showcase">
+                <img src="./favicon.svg" alt="Three-Bar Pulse signature icon" width="56" height="56" style="border-radius: 12px; flex-shrink: 0;" />
+                <div>
+                  <h3 style="font-family: 'Caudex', Georgia, serif; margin: 0 0 4px 0; font-size: 18px; color: #0f172a;">Three-Bar Pulse Signature Icon &amp; WebGL2 Orb</h3>
+                  <p style="margin: 0; font-size: 14px; color: #475569;">Both <code>src/orb.js</code> (zero-dependency WebGL2 liquid-silver sphere) and <code>src/voice-session.js</code> (ElevenLabs WebRTC + late-result polling) are MIT-licensed and ready to drop into any web app.</p>
+                </div>
+              </div>
+
+              <div class="editorial-card">
+                <div class="card-label-row">
+                  <span class="mono-label">Quickstart · Mount Orb + WebRTC Session</span>
+                  <span class="mono-hint">Zero framework lock-in</span>
+                </div>
+                <pre class="lva-code"><code>import { Conversation } from '@elevenlabs/client';
+import { mountLiquidSilverOrb } from './src/orb.js';
+import { LiveVoiceSession } from './src/voice-session.js';
+
+const orb = mountLiquidSilverOrb(document.getElementById('orb-canvas'));
+const session = new LiveVoiceSession({
+  sessionEndpoint: '/api/voice-session',
+  onMode: (mode) =&gt; orb.setState({ targetMode: mode === 'speaking' ? 1 : 0 }),
+  onUpdate: (u) =&gt; console.log('Late result delivered:', u.text),
+});
+
+await session.start({ Conversation, app: 'build', title: 'Active Workspace' });
+orb.setState({ connected: true });</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section id="connected-tools" class="voice-bottom-ecosystem" aria-label="Connected tools and open-source code" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid #e2e8f0;">
+            <div style="margin-bottom: 28px;">
+              <h2 style="font-family: 'Caudex', Georgia, serif; font-size: 24px; font-weight: 700; color: #0f172a; margin: 0 0 8px 0;">
+                Connected Digital Brain Tools
+              </h2>
+              <p style="font-size: 15px; line-height: 1.6; color: #475569; margin: 0 0 18px 0; max-width: 680px;">
+                Live Voice Assistant handles direct browser WebRTC conversations inside my workspace. Phone calls (owner inbound, screened guest calls, and outbound calls) run separately through Call Agent.
+              </p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #0f766e; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                  <div>
+                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Call Agent</h3>
+                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Three-lane telephony agent with persistent per-contact call and WhatsApp history.</p>
+                  </div>
+                  <div><a href="https://call.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #0f766e; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                </div>
+                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #1d4ed8; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                  <div>
+                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Input Engine</h3>
+                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Shared composer where the Three-Bar Pulse icon transforms in-place into this live orb.</p>
+                  </div>
+                  <div><a href="https://input.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #1d4ed8; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                </div>
+                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #d97706; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                  <div>
+                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Digital Brain Architecture</h3>
+                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Portable Markdown memory, routing, and 84-connector hub-and-spoke layer.</p>
+                  </div>
+                  <div><a href="https://brain.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #d97706; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                </div>
+                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #4f46e5; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                  <div>
+                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Multi-Node Agent Engine</h3>
+                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Standing warm workers, failover waterfall, and PC + cloud orchestration.</p>
+                  </div>
+                  <div><a href="https://engine.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #4f46e5; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="open-source" style="padding: 24px; border-radius: 14px; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+              <div style="max-width: 620px;">
+                <h2 style="font-family: 'Caudex', Georgia, serif; font-size: 21px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">
+                  Open-Source Live Voice Assistant
+                </h2>
+                <p style="font-size: 14.5px; line-height: 1.6; color: #334155; margin: 0;">
+                  Includes the zero-dependency WebGL2 liquid-silver orb shader, Three-Bar Pulse SVG mark, and sanitized ElevenLabs Conversational AI WebRTC + late-result polling adapter.
+                </p>
+              </div>
+              <a href="https://github.com/mohd-km/live-voice-assistant" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 9px; background: #0f172a; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;">
+                View Open-Source Code on GitHub
+              </a>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <div class="footer-inner">
+            <span class="footer-brand">Live Voice Assistant, by Mohammed KM</span>
+            <span class="footer-meta">Interactive WebGL2 orb prototype; sanitized open-source WebRTC architecture.</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
