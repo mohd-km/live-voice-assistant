@@ -1,31 +1,52 @@
 # Live Voice Assistant
 
-Open-source WebRTC voice assistant interface and interactive portfolio showcase featuring a borderless glowing liquid-silver WebGL2 orb, Three-Bar Pulse signature icon, and direct browser-to-ElevenLabs Conversational AI WebRTC integration.
+A zero-dependency, browser-native WebRTC voice assistant interface featuring a borderless glowing liquid-silver WebGL2 orb, Three-Bar Pulse signature icon, hardware acoustic echo cancellation, instant barge-in, standing warm workers, and quiet-moment late-result delivery.
 
-Live showcase: [talk.mohammed-km.in](https://talk.mohammed-km.in)
+**Live interactive showcase:** [talk.mohammed-km.in](https://talk.mohammed-km.in)
 
-## Architecture Highlights
+## Why this exists
 
-- **Direct WebRTC + Hardware AEC**: Browser connects directly to ElevenLabs Conversational AI over WebRTC with short-lived session tokens, giving full-duplex audio and instant barge-in without headphones.
-- **Standing Warm Workers**: Pre-spawned resident workers execute tool requests with zero cold-start latency.
-- **84-Connector Hub-and-Spoke Tools**: Read-only tools run inline during conversation; outward messages and spend remain behind explicit approval gates.
-- **Spoken Specialist Mode Switching**: Launching from any app preloads that workspace's compact specialist briefing in under a second without covering the screen.
-- **Quiet-Moment Late-Result Delivery**: Background tasks queue finished results and inject them cleanly during quiet pauses, falling back to Memory Hub if the session ended.
-- **Zero-Button Liquid-Silver UI**: Custom WebGL2 fBm sphere (`src/orb.js`) paired with the Three-Bar Pulse SVG icon (`favicon.svg`).
+Telephony voice agents carry PSTN audio compression and setup lag, while browser voice widgets often cover the screen or freeze while waiting on tools. This repository is the standalone MIT open-source edition extracted from the direct WebRTC Voice PWA Mohammed KM uses daily across his personal workspace apps ([Memory Hub](https://hub.mohammed-km.in), [Research Desk](https://desk.mohammed-km.in), [Build Pipeline](https://builder.mohammed-km.in), [People Network](https://people.mohammed-km.in), and [Input Engine](https://input.mohammed-km.in)).
+
+Private credentials and internal bridges are stripped out so any developer can mount the liquid-silver WebGL2 orb and WebRTC session adapter in minutes with zero build step.
+
+## Architecture highlights
+
+1. **Direct WebRTC + hardware AEC** — Browser opens a direct WebRTC stream to ElevenLabs Conversational AI via short-lived signed tokens, enabling full-duplex barge-in without headphones.
+2. **Standing warm workers** — Pre-spawned resident workers execute tool calls with zero cold-start latency.
+3. **84-connector hub-and-spoke tools** — Read-only connectors execute inline; outward sends and spend stay behind explicit approval gates.
+4. **Spoken specialist mode switching** — Launching from the Input Engine dock morphs the Three-Bar Pulse icon in-place into the pulsing orb with active screen context preloaded in under a second.
+5. **Quiet-moment late-result delivery** — Background runs inject finished results during quiet pauses while connected, or land in Memory Hub after hang-up.
 
 ## Files
 
 - `src/orb.js` — Zero-dependency WebGL2 liquid-silver sphere renderer (with Canvas 2D fallback)
 - `src/voice-session.js` — Sanitized ElevenLabs Conversational AI WebRTC + late-result polling adapter
-- `favicon.svg` — Three-Bar Pulse signature icon
-- `index.html`, `app.js`, `showcase.css` — Interactive portfolio prototype
+- `favicon.svg` / `favicon.png` — Transparent pure-black Three-Bar Pulse signature mark
+- `index.html`, `app.js`, `showcase.css`, `styles.css`, `secnav.js` — Interactive portfolio prototype
 
-## Local Preview
+## Quickstart
 
-Serve with any static server:
+```js
+import { Conversation } from '@elevenlabs/client';
+import { mountLiquidSilverOrb } from './src/orb.js';
+import { LiveVoiceSession } from './src/voice-session.js';
+
+const orb = mountLiquidSilverOrb(document.getElementById('orb-canvas'));
+const session = new LiveVoiceSession({
+  sessionEndpoint: '/api/voice-session',
+  onMode: (mode) => orb.setState({ targetMode: mode === 'speaking' ? 1 : 0 }),
+  onUpdate: (u) => console.log('Late result:', u.text),
+});
+
+await session.start({ Conversation, app: 'build', title: 'Active Workspace' });
+orb.setState({ connected: true });
+```
+
+## Local preview
 
 ```bash
-npx serve .
+python3 -m http.server 8000
 ```
 
 ## License

@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png" />
-    <link rel="apple-touch-icon" href="./icon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="./icon-512.png?v=2" />
     <title>Live Voice Assistant | Mohammed KM</title>
     <meta
       name="description"
@@ -34,7 +34,7 @@
           <div class="mkm-topbar-inner">
             <div class="mkm-brand">
               <span aria-hidden="true" class="mkm-brand-mark">
-                <img alt="" height="28" src="./favicon.svg" width="28" style="border-radius: 7px;" />
+                <img alt="" height="28" src="./favicon.svg?v=2" width="28" />
               </span>
               <span class="mkm-brand-name">Live Voice Assistant</span>
             </div>
@@ -54,11 +54,11 @@
                 <span aria-hidden="true" class="mkm-secnav-slider"></span>
                 <div aria-label="Live Voice Assistant views" class="voice-section-tabs" role="tablist">
                   <button aria-controls="panel-prototype" aria-current="location" aria-selected="true" class="mkm-secnav-link is-active" id="tab-prototype" role="tab" tabindex="0" type="button">Orb Prototype</button>
-                  <button aria-controls="panel-architecture" aria-selected="false" class="mkm-secnav-link" id="tab-architecture" role="tab" tabindex="-1" type="button">Architecture</button>
+                  <button aria-controls="panel-architecture" aria-selected="false" class="mkm-secnav-link" id="tab-architecture" role="tab" tabindex="-1" type="button">How It Works</button>
                   <button aria-controls="panel-code" aria-selected="false" class="mkm-secnav-link" id="tab-code" role="tab" tabindex="-1" type="button">Open-Source Code</button>
                 </div>
                 <a class="mkm-secnav-link" href="#connected-tools">Connected Tools</a>
-                <a class="mkm-secnav-link" href="#open-source">GitHub Repo</a>
+                <a class="mkm-secnav-link" href="#open-source">Open-Source Repo</a>
               </div>
             </div>
           </nav>
@@ -185,7 +185,7 @@
                 <p>Long-running background jobs never interrupt active speech. Results queue and inject cleanly during the next quiet window while connected, or land in Memory Hub if the session has already ended.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>6. Zero-Button Obsidian-Chrome UI</h3>
+                <h3>6. Zero-Button Liquid-Silver UI</h3>
                 <p>A custom WebGL2 fBm fluid shader renders a borderless glowing liquid-silver sphere on deep obsidian (#050608). One tap toggles the session; the Three-Bar Pulse signature icon anchors both the PWA and Input Engine.</p>
               </article>
             </div>
@@ -195,7 +195,7 @@
           <section aria-labelledby="tab-code" class="workspace" hidden id="panel-code" role="tabpanel">
             <div style="display: grid; gap: 18px;">
               <div class="lva-icon-showcase">
-                <img src="./favicon.svg" alt="Three-Bar Pulse signature icon" width="56" height="56" style="border-radius: 12px; flex-shrink: 0;" />
+                <img src="./favicon.svg?v=2" alt="Three-Bar Pulse signature icon" width="44" height="44" style="flex-shrink: 0;" />
                 <div>
                   <h3 style="font-family: 'Caudex', Georgia, serif; margin: 0 0 4px 0; font-size: 18px; color: #0f172a;">Three-Bar Pulse Signature Icon &amp; WebGL2 Orb</h3>
                   <p style="margin: 0; font-size: 14px; color: #475569;">Both <code>src/orb.js</code> (zero-dependency WebGL2 liquid-silver sphere) and <code>src/voice-session.js</code> (ElevenLabs WebRTC + late-result polling) are MIT-licensed and ready to drop into any web app.</p>
@@ -224,7 +224,7 @@ orb.setState({ connected: true });</code></pre>
             </div>
           </section>
 
-          <section id="connected-tools" class="voice-bottom-ecosystem" aria-label="Connected tools and open-source code" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid #e2e8f0;">
+          <section id="connected-tools" class="voice-bottom-ecosystem" aria-label="Connected tools and open-source code" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid #e2e8f0; scroll-margin-top: 112px;">
             <div style="margin-bottom: 28px;">
               <h2 style="font-family: 'Caudex', Georgia, serif; font-size: 24px; font-weight: 700; color: #0f172a; margin: 0 0 8px 0;">
                 Connected Digital Brain Tools
@@ -233,26 +233,26 @@ orb.setState({ connected: true });</code></pre>
                 Live Voice Assistant handles direct browser WebRTC conversations inside my workspace. Phone calls (owner inbound, screened guest calls, and outbound calls) run separately through Call Agent.
               </p>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
-                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #0f766e; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #1d4ed8; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
                   <div>
                     <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Call Agent</h3>
                     <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Three-lane telephony agent with persistent per-contact call and WhatsApp history.</p>
                   </div>
-                  <div><a href="https://call.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #0f766e; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                  <div><a href="https://call.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #1d4ed8; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
                 </div>
-                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #1d4ed8; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #d97706; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
                   <div>
                     <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Input Engine</h3>
                     <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Shared composer where the Three-Bar Pulse icon transforms in-place into this live orb.</p>
                   </div>
-                  <div><a href="https://input.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #1d4ed8; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                  <div><a href="https://input.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #d97706; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
                 </div>
-                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #d97706; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #0284c7; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
                   <div>
                     <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Digital Brain Architecture</h3>
                     <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Portable Markdown memory, routing, and 84-connector hub-and-spoke layer.</p>
                   </div>
-                  <div><a href="https://brain.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #d97706; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                  <div><a href="https://brain.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #0284c7; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
                 </div>
                 <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #4f46e5; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
                   <div>
@@ -264,16 +264,16 @@ orb.setState({ connected: true });</code></pre>
               </div>
             </div>
 
-            <div id="open-source" style="padding: 24px; border-radius: 14px; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+            <div id="open-source" style="padding: 24px; border-radius: 14px; background: #f0fdfa; border: 1px solid #99f6e4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; scroll-margin-top: 112px;">
               <div style="max-width: 620px;">
                 <h2 style="font-family: 'Caudex', Georgia, serif; font-size: 21px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">
-                  Open-Source Live Voice Assistant
+                  Drop Live Voice Assistant Into Your Own App
                 </h2>
                 <p style="font-size: 14.5px; line-height: 1.6; color: #334155; margin: 0;">
-                  Includes the zero-dependency WebGL2 liquid-silver orb shader, Three-Bar Pulse SVG mark, and sanitized ElevenLabs Conversational AI WebRTC + late-result polling adapter.
+                  Sanitized MIT edition of the WebRTC voice interface I use daily: zero-dependency WebGL2 liquid-silver orb shader, transparent Three-Bar Pulse mark, and ElevenLabs Conversational AI WebRTC + late-result polling adapter.
                 </p>
               </div>
-              <a href="https://github.com/mohd-km/live-voice-assistant" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 9px; background: #0f172a; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;">
+              <a href="https://github.com/mohd-km/live-voice-assistant" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 9px; background: #0f766e; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;">
                 View Open-Source Code on GitHub
               </a>
             </div>
