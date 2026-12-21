@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .lva-stage-card {
@@ -23,7 +23,7 @@
 
 .lva-stage-ambient {
   position: absolute;
-  inset: -18%;
+  inset: 0;
   pointer-events: none;
   background:
     radial-gradient(circle at 50% 45%, rgba(148, 163, 184, 0.14), transparent 48%),
@@ -161,8 +161,18 @@
 
 .lva-arch-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+@media (max-width: 860px) {
+  .lva-arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .lva-arch-grid {
+    grid-template-columns: 1fr;
+  }
 }
 .lva-arch-card {
   padding: 18px;
