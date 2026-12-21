@@ -303,7 +303,7 @@
     text-overflow: ellipsis;
     box-sizing: border-box;
   }
-  .mkm-secnav-link:last-child:nth-child(odd) {
+  .mkm-secnav-track > a.mkm-secnav-link:last-of-type {
     grid-column: 1 / -1;
   }
   .mkm-secnav-link.is-active {
