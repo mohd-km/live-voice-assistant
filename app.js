@@ -1,12 +1,19 @@
 import { mountLiquidSilverOrb } from './src/orb.js';
+import { createEphemeralTokenPool } from './src/gemini-live-session.js';
 
 const APP_BRIEFS = {
-  memory: { label: 'Memory', greeting: 'Memory loaded. Tasks, approvals, and calendar are ready. What do you need?' },
-  research: { label: 'Research', greeting: 'On Research. Your active report outline and source queue are loaded.' },
-  build: { label: 'Build', greeting: 'On Build. Your active repository, deploy status, and warm worker lane are ready.' },
-  network: { label: 'Network', greeting: 'On Network. Outreach pipeline and contact timelines are loaded.' },
-  operations: { label: 'Operations', greeting: 'On Operations. Finance, legal, and active project trackers are loaded.' },
-  health: { label: 'Health', greeting: 'On Health. Private health boundary is active and daily logs are ready.' },
+  memory: { label: 'Memory', contextKey: 'memory:tasks', greeting: 'Memory loaded. Tasks, approvals, and calendar are ready. What do you need?' },
+  research: { label: 'Research', contextKey: 'research:brief', greeting: 'On Research. Your active report outline and source queue are loaded.' },
+  build: { label: 'Build', contextKey: 'build:repo', greeting: 'On Build. Your active repository, deploy status, and warm worker lane are ready.' },
+  network: { label: 'Network', contextKey: 'network:contacts', greeting: 'On Network. Outreach pipeline and contact timelines are loaded.' },
+  operations: { label: 'Operations', contextKey: 'operations:trackers', greeting: 'On Operations. Finance, legal, and active project trackers are loaded.' },
+  health: { label: 'Health', contextKey: 'health:daily', greeting: 'On Health. Private health boundary is active and daily logs are ready.' },
+};
+
+const MODE_LABELS = {
+  fast: 'Fast',
+  specialist: 'Specialist',
+  deep: 'Deep',
 };
 
 const SPEAK_LINES = {
@@ -26,14 +33,50 @@ const orbSurfaceBadge = document.getElementById('orb-surface-badge');
 const orbToast = document.getElementById('orb-toast');
 const traceList = document.getElementById('lva-trace');
 const soundBtn = document.getElementById('btn-sound-toggle');
+const poolTelemetry = document.getElementById('pool-telemetry');
+const prefetchTelemetry = document.getElementById('prefetch-telemetry');
+const metricTransport = document.getElementById('metric-transport');
+const metricPipeline = document.getElementById('metric-pipeline');
+const metricPool = document.getElementById('metric-pool');
 
 const orb = mountLiquidSilverOrb(orbCanvas);
 
 let currentMode = 'idle';
 let currentApp = 'memory';
+let currentRoutingMode = 'specialist';
+let currentProvider = 'gemini-live';
 let animTick = 0;
 let soundEnabled = true;
 let chimeCtx = null;
+let tokenSeq = 0;
+
+const prefetchedContexts = new Set();
+const hasAudioWorklet = typeof window !== 'undefined' && typeof window.AudioWorkletNode === 'function';
+
+const demoPool = createEphemeralTokenPool({
+  size: 2,
+  ttlMs: 8 * 60 * 1000,
+  refreshMarginMs: 30 * 1000,
+  fetchToken: async () => ({ token: `eph-${++tokenSeq}` }),
+});
+
+function updateTelemetryUI() {
+  const s = demoPool.stats();
+  const pipelineName = hasAudioWorklet ? 'AudioWorkletNode' : 'ScriptProcessor Fallback';
+  if (currentProvider === 'gemini-live') {
+    if (metricTransport) metricTransport.textContent = 'Gemini Live PCM';
+    if (metricPipeline) metricPipeline.textContent = hasAudioWorklet ? '16kHz / 24kHz Worklet' : '16kHz / 24kHz Fallback';
+    if (poolTelemetry) poolTelemetry.textContent = `${s.available}/${s.capacity} warm · ${pipelineName}`;
+  } else {
+    if (metricTransport) metricTransport.textContent = 'ElevenLabs WebRTC';
+    if (metricPipeline) metricPipeline.textContent = 'WebRTC + Hardware AEC';
+    if (poolTelemetry) poolTelemetry.textContent = `${s.available}/${s.capacity} warm · WebRTC Fallback`;
+  }
+  if (metricPool) metricPool.textContent = `${s.available}/${s.capacity} Warm Tokens`;
+  if (orbSurfaceBadge) {
+    orbSurfaceBadge.textContent = `${APP_BRIEFS[currentApp].label} · ${MODE_LABELS[currentRoutingMode]}`;
+  }
+}
 
 function playChime(on) {
   if (!soundEnabled) return;
@@ -86,7 +129,43 @@ function setToast(title, body) {
   orbToast.innerHTML = `<strong>${title}</strong>${body}`;
 }
 
-function setMode(mode, { speakText = null, chime = false } = {}) {
+async function triggerPointerdownPrefetch(appKey) {
+  const brief = APP_BRIEFS[appKey] || APP_BRIEFS.memory;
+  const key = `${brief.contextKey}:${currentRoutingMode}`;
+  const isWarmHit = prefetchedContexts.has(key) && demoPool.hasWarmToken();
+  const startedAt = performance.now();
+  await demoPool.warm({ contextKey: key });
+  prefetchedContexts.add(key);
+  const elapsedMs = Math.max(0, Math.round(performance.now() - startedAt));
+  updateTelemetryUI();
+  if (prefetchTelemetry) {
+    prefetchTelemetry.textContent = isWarmHit
+      ? `pointerdown hit · ${brief.contextKey} (${elapsedMs} ms)`
+      : `pointerdown primed · ${brief.contextKey} (${elapsedMs} ms)`;
+  }
+  pushTrace(
+    'Prefetch',
+    `pointerdown ${isWarmHit ? 'cache hit' : 'warmed'} for ${brief.contextKey} (${demoPool.stats().available}/2 pool ready).`
+  );
+}
+
+function setProvider(provider, { viaFailover = false } = {}) {
+  currentProvider = provider;
+  document.querySelectorAll('[data-provider]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.provider === provider));
+  });
+  updateTelemetryUI();
+  if (viaFailover) {
+    setToast('Auto-failover -> ElevenLabs WebRTC', 'Gemini Live handshake failed; switched cleanly to ElevenLabs WebRTC fallback.');
+    pushTrace('Failover', 'Gemini Live primary failed -> ElevenLabs WebRTC fallback connected with hardware AEC.');
+  } else if (provider === 'gemini-live') {
+    pushTrace('Adapter', 'Primary set to Gemini Live (16kHz input / 24kHz output PCM + AudioWorkletNode).');
+  } else {
+    pushTrace('Adapter', 'Fallback selected: ElevenLabs Conversational AI over WebRTC + hardware AEC.');
+  }
+}
+
+async function setMode(mode, { speakText = null, chime = false } = {}) {
   const prevMode = currentMode;
   currentMode = mode;
   const connected = mode !== 'idle';
@@ -101,31 +180,43 @@ function setMode(mode, { speakText = null, chime = false } = {}) {
     if (chime || prevMode !== 'idle') playChime(false);
     orbStateLabel.textContent = 'Idle · tap orb to connect';
     orb.setState({ connected: false, targetMode: 0, micEnergy: 0, aiEnergy: 0 });
-    setToast('Session disconnected', 'Tap the liquid-silver sphere to open a direct WebRTC stream.');
-    pushTrace('WebRTC', 'Session closed cleanly; wake lock released.');
+    setToast('Session disconnected', 'Press down on the sphere to prefetch, then tap to open a live audio stream.');
+    pushTrace('Session', 'Closed cleanly; 2-token ephemeral pool remains warm in background.');
   } else if (mode === 'listening') {
     stopSpeech();
     if (chime || prevMode === 'idle') playChime(true);
-    orbStateLabel.textContent = 'Listening · hardware AEC on';
+    if (prevMode === 'idle') {
+      const tok = await demoPool.take({ contextKey: APP_BRIEFS[currentApp].contextKey });
+      setTimeout(updateTelemetryUI, 20);
+      pushTrace(
+        currentProvider === 'gemini-live' ? 'Gemini Live' : 'ElevenLabs',
+        `Connected using ${tok.token} (${APP_BRIEFS[currentApp].contextKey} · ${MODE_LABELS[currentRoutingMode]}); replenishing 2-token pool.`
+      );
+    }
+    orbStateLabel.textContent = currentProvider === 'gemini-live'
+      ? 'Listening · 16kHz PCM Worklet'
+      : 'Listening · WebRTC + AEC';
     orb.setState({ connected: true, targetMode: 0 });
     setToast(`Listening · ${APP_BRIEFS[currentApp].label}`, APP_BRIEFS[currentApp].greeting);
-    pushTrace('WebRTC', `Connected (${APP_BRIEFS[currentApp].label} specialist preloaded; hardware AEC active).`);
   } else if (mode === 'speaking') {
     if (prevMode === 'idle') playChime(true);
     const line = speakText || SPEAK_LINES[currentApp];
-    orbStateLabel.textContent = 'Speaking · barge-in armed';
+    orbStateLabel.textContent = currentProvider === 'gemini-live'
+      ? 'Speaking · 24kHz PCM · barge-in armed'
+      : 'Speaking · WebRTC · barge-in armed';
     orb.setState({ connected: true, targetMode: 1 });
     setToast('Speaking (Demo voice)', `"${line}"`);
     speakLine(line);
-    pushTrace('Voice', 'Streaming spoken reply; barge-in listener armed.');
+    pushTrace('Voice', `Streaming ${currentProvider === 'gemini-live' ? '24kHz PCM' : 'WebRTC'} reply; barge-in flush armed.`);
   } else if (mode === 'thinking') {
     stopSpeech();
     if (prevMode === 'idle') playChime(true);
-    orbStateLabel.textContent = 'Warm worker running tool';
+    orbStateLabel.textContent = 'Warm worker running MCP tool';
     orb.setState({ connected: true, targetMode: 2 });
-    setToast('Standing warm worker active', 'Querying 80+ connector hub; quiet-moment delivery queued.');
-    pushTrace('Worker', 'Dispatched to resident warm worker (0 ms cold start).');
+    setToast('Standing warm worker active', 'Querying MCP Connector Hub (80+ tools); quiet-moment delivery queued.');
+    pushTrace('MCP Hub', 'Dispatched to resident warm worker (0 ms cold start).');
   }
+  updateTelemetryUI();
 }
 
 setInterval(() => {
@@ -150,6 +241,9 @@ if (soundBtn) {
   });
 }
 
+orbWrap.addEventListener('pointerdown', () => {
+  triggerPointerdownPrefetch(currentApp);
+});
 orbWrap.addEventListener('click', () => {
   setMode(currentMode === 'idle' ? 'listening' : 'idle', { chime: true });
 });
@@ -160,17 +254,57 @@ orbWrap.addEventListener('keydown', e => {
   }
 });
 
+document.querySelectorAll('[data-provider]').forEach(btn => {
+  btn.addEventListener('click', () => setProvider(btn.dataset.provider));
+});
+
+document.getElementById('btn-failover')?.addEventListener('click', () => {
+  setProvider('elevenlabs', { viaFailover: true });
+  if (currentMode === 'idle') setMode('listening', { chime: true });
+});
+
+document.getElementById('btn-rotate-pool')?.addEventListener('click', async () => {
+  demoPool.clear();
+  await demoPool.warm();
+  updateTelemetryUI();
+  pushTrace('Token Pool', `Rotated 2-token ephemeral pool -> ${demoPool.stats().available}/2 fresh tokens standing warm.`);
+});
+
 document.querySelectorAll('[data-mode]').forEach(btn => {
   btn.addEventListener('click', () => setMode(btn.dataset.mode));
 });
 
 document.querySelectorAll('[data-app]').forEach(btn => {
+  btn.addEventListener('pointerdown', () => {
+    triggerPointerdownPrefetch(btn.dataset.app);
+  });
   btn.addEventListener('click', () => {
+    const prevKey = APP_BRIEFS[currentApp].contextKey;
     currentApp = btn.dataset.app;
-    orbSurfaceBadge.textContent = APP_BRIEFS[currentApp].label;
+    const nextKey = APP_BRIEFS[currentApp].contextKey;
     document.querySelectorAll('[data-app]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    pushTrace('Specialist', `Preloaded ${APP_BRIEFS[currentApp].label} context packet (<1 s) without covering workspace.`);
+    updateTelemetryUI();
+    pushTrace(
+      'switchContext',
+      `Live mid-call switch ${prevKey} -> ${nextKey} (mode=${currentRoutingMode}) without dropping connection.`
+    );
     setMode('speaking', { speakText: APP_BRIEFS[currentApp].greeting });
+  });
+});
+
+document.querySelectorAll('[data-routing-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const prevMode = currentRoutingMode;
+    currentRoutingMode = btn.dataset.routingMode;
+    document.querySelectorAll('[data-routing-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    updateTelemetryUI();
+    pushTrace(
+      'switchContext',
+      `Updated routing mode ${prevMode} -> ${currentRoutingMode} on ${APP_BRIEFS[currentApp].contextKey} (session stayed live).`
+    );
+    if (currentMode !== 'idle') {
+      setToast(`Mode switched -> ${MODE_LABELS[currentRoutingMode]}`, `Active call stayed open on ${APP_BRIEFS[currentApp].contextKey}.`);
+    }
   });
 });
 
@@ -181,8 +315,8 @@ document.getElementById('btn-barge-in').addEventListener('click', () => {
   setTimeout(() => {
     stopSpeech();
     setMode('listening');
-    setToast('Instant barge-in triggered', 'AI speech cut off immediately; microphone captured new instruction.');
-    pushTrace('Barge-in', 'Hardware AEC detected user speech; interrupted active audio cleanly.');
+    setToast('Instant barge-in triggered', 'Playback buffer flushed immediately; microphone captured new instruction.');
+    pushTrace('Barge-in', 'AudioWorklet playback flushed; interrupted active speech cleanly.');
   }, 650);
 });
 
@@ -210,4 +344,7 @@ tabButtons.forEach(btn => {
   });
 });
 
-pushTrace('Ready', 'Liquid-silver WebGL2 orb initialized. Click Speaking (AI) or tap the sphere.');
+demoPool.warm().then(() => {
+  updateTelemetryUI();
+  pushTrace('Ready', 'Gemini Live 16kHz/24kHz PCM + 2-token ephemeral pool warmed (2/2). Press down on orb to test pointerdown prefetch.');
+});

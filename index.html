@@ -9,12 +9,12 @@
     <title>Live Voice Assistant | Mohammed KM</title>
     <meta
       name="description"
-      content="Direct browser-to-ElevenLabs WebRTC Voice Assistant with hardware AEC, instant barge-in, standing warm workers, 80+ connector tool access, spoken specialist switching, and a borderless liquid-silver WebGL2 orb."
+      content="Direct Gemini Live 16kHz/24kHz PCM WebSocket + AudioWorkletNode voice assistant with ElevenLabs WebRTC automatic fallback, 2-token ephemeral pool, pointerdown context prefetch, live mid-call context switching, and a borderless liquid-silver WebGL2 orb."
     />
     <meta property="og:title" content="Live Voice Assistant | Mohammed KM" />
     <meta
       property="og:description"
-      content="Direct browser-to-ElevenLabs WebRTC Voice Assistant with hardware AEC, instant barge-in, standing warm workers, 80+ connector tool access, and a borderless liquid-silver WebGL2 orb."
+      content="Direct Gemini Live 16kHz/24kHz PCM WebSocket + AudioWorkletNode voice assistant with ElevenLabs WebRTC automatic fallback, 2-token ephemeral pool, pointerdown context prefetch, and live mid-call context switching."
     />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,7 +57,7 @@
                   <button aria-controls="panel-architecture" aria-selected="false" class="mkm-secnav-link" id="tab-architecture" role="tab" tabindex="-1" type="button">How It Works</button>
                   <button aria-controls="panel-code" aria-selected="false" class="mkm-secnav-link" id="tab-code" role="tab" tabindex="-1" type="button">Open-Source Code</button>
                 </div>
-                <a class="mkm-secnav-link" href="#connected-tools">Connected Tools</a>
+                <a class="mkm-secnav-link" href="#connected-tools">Interconnections</a>
                 <a class="mkm-secnav-link" href="#open-source">Open-Source Repo</a>
               </div>
             </div>
@@ -70,7 +70,7 @@
               <div class="hero-text">
                 <h1 class="hero-title" id="hero-heading">Live Voice Assistant</h1>
                 <p class="hero-subtitle">
-                  Direct browser-to-ElevenLabs Conversational AI over WebRTC with hardware acoustic echo cancellation, instant barge-in, standing warm workers, 80+ connector hub-and-spoke tool access, spoken specialist mode switching, and late-result delivery — wrapped in a zero-button borderless liquid-silver WebGL2 orb.
+                  Pluggable Gemini Live 16kHz/24kHz PCM WebSocket and AudioWorkletNode voice interface with ElevenLabs WebRTC automatic fallback, a 2-token standing ephemeral pool, pointerdown context-keyed prefetch, and live mid-call context switching — wrapped in a zero-button borderless liquid-silver WebGL2 orb.
                 </p>
               </div>
             </div>
@@ -87,7 +87,7 @@
                     <span id="orb-state-label">Idle · tap orb to connect</span>
                   </span>
                   <div style="display:flex;align-items:center;gap:8px;">
-                    <span id="orb-surface-badge">Memory</span>
+                    <span id="orb-surface-badge">Memory · Specialist</span>
                     <button type="button" id="btn-sound-toggle" aria-pressed="true" style="padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#e2e8f0;font-size:11.5px;cursor:pointer;">Audio: On</button>
                   </div>
                 </div>
@@ -98,11 +98,26 @@
 
                 <div class="lva-toast" id="orb-toast" aria-live="polite">
                   <strong>Three-Bar Pulse -> Liquid-Silver Orb</strong>
-                  Tap the sphere to start a simulated WebRTC session, switch specialist apps, or test barge-in.
+                  Press down on the sphere to warm the 2-token pool via pointerdown prefetch, then connect or switch contexts mid-call.
                 </div>
               </div>
 
               <div class="lva-side">
+                <div class="editorial-card">
+                  <div class="card-label-row">
+                    <span class="mono-label">Transport Adapter &amp; 2-Token Ephemeral Pool</span>
+                    <span class="mono-hint" id="pool-telemetry">2/2 warm · AudioWorkletNode</span>
+                  </div>
+                  <div class="lva-pill-row" role="group" aria-label="Select voice transport provider">
+                    <button type="button" class="lva-pill" data-provider="gemini-live" aria-pressed="true">Gemini Live (16kHz/24kHz PCM)</button>
+                    <button type="button" class="lva-pill" data-provider="elevenlabs" aria-pressed="false">ElevenLabs (WebRTC Fallback)</button>
+                  </div>
+                  <div class="lva-pill-row" style="margin-top: 10px;">
+                    <button type="button" class="lva-pill" id="btn-failover">Simulate Auto-Failover</button>
+                    <button type="button" class="lva-pill" id="btn-rotate-pool">Rotate 2-Token Pool</button>
+                  </div>
+                </div>
+
                 <div class="editorial-card">
                   <div class="card-label-row">
                     <span class="mono-label">Voice State &amp; Barge-In</span>
@@ -122,13 +137,13 @@
 
                 <div class="editorial-card">
                   <div class="card-label-row">
-                    <span class="mono-label">Spoken Specialist Mode Switching</span>
-                    <span class="mono-hint">Preloads active app context</span>
+                    <span class="mono-label">Live Mid-Call Context &amp; Mode Switching</span>
+                    <span class="mono-hint" id="prefetch-telemetry">pointerdown prefetch armed</span>
                   </div>
                   <p class="card-explain" style="margin: 0 0 10px 0;">
-                    Opening Voice from any app (or saying "switch to Build") swaps the specialist briefing in under a second without covering the workspace.
+                    Pressing down prefetches the context-keyed token before click. Switching context or mode mid-call updates the open session without dropping audio.
                   </p>
-                  <div class="lva-pill-row" role="group" aria-label="Active specialist surface">
+                  <div class="lva-pill-row" role="group" aria-label="Active workspace context">
                     <button type="button" class="lva-pill" data-app="memory" aria-pressed="true">Memory</button>
                     <button type="button" class="lva-pill" data-app="research" aria-pressed="false">Research</button>
                     <button type="button" class="lva-pill" data-app="build" aria-pressed="false">Build</button>
@@ -136,20 +151,25 @@
                     <button type="button" class="lva-pill" data-app="operations" aria-pressed="false">Operations</button>
                     <button type="button" class="lva-pill" data-app="health" aria-pressed="false">Health</button>
                   </div>
+                  <div class="lva-pill-row" role="group" aria-label="Routing mode" style="margin-top: 10px;">
+                    <button type="button" class="lva-pill" data-routing-mode="fast" aria-pressed="false">Mode: Fast</button>
+                    <button type="button" class="lva-pill" data-routing-mode="specialist" aria-pressed="true">Mode: Specialist</button>
+                    <button type="button" class="lva-pill" data-routing-mode="deep" aria-pressed="false">Mode: Deep</button>
+                  </div>
                 </div>
 
                 <div class="lva-metrics">
                   <div class="lva-metric">
                     <span class="lva-metric-k">Transport</span>
-                    <span class="lva-metric-v">WebRTC + AEC</span>
+                    <span class="lva-metric-v" id="metric-transport">Gemini Live PCM</span>
                   </div>
                   <div class="lva-metric">
-                    <span class="lva-metric-k">Tool Hub</span>
-                    <span class="lva-metric-v">80+ Connectors</span>
+                    <span class="lva-metric-k">Audio Pipeline</span>
+                    <span class="lva-metric-v" id="metric-pipeline">16kHz / 24kHz Worklet</span>
                   </div>
                   <div class="lva-metric">
-                    <span class="lva-metric-k">Workers</span>
-                    <span class="lva-metric-v">Standing Warm</span>
+                    <span class="lva-metric-k">Ephemeral Pool</span>
+                    <span class="lva-metric-v" id="metric-pool">2/2 Warm Tokens</span>
                   </div>
                 </div>
 
@@ -168,28 +188,28 @@
           <section aria-labelledby="tab-architecture" class="workspace" hidden id="panel-architecture" role="tabpanel">
             <div class="lva-arch-grid">
               <article class="lva-arch-card">
-                <h3>1. Direct WebRTC + Hardware AEC</h3>
-                <p>The browser opens a direct WebRTC audio stream to ElevenLabs Conversational AI using a short-lived signed token. Browser hardware acoustic echo cancellation enables true full-duplex barge-in on speakers without headphones.</p>
+                <h3>1. Gemini Live 16kHz / 24kHz PCM WebSocket</h3>
+                <p>Primary adapter opens a direct BidiGenerateContent WebSocket with configurable endpoint, model, and setup payload. Microphone audio streams as 16kHz signed PCM and model speech plays back at 24kHz.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>2. Standing Warm Workers</h3>
-                <p>A pre-spawned warm CLI/API worker stays resident in memory on the cloud node. When a spoken request needs real tool execution, the bridge routes straight into the warm worker with zero cold-start lag.</p>
+                <h3>2. AudioWorkletNode + Clean Fallback</h3>
+                <p>Off-main-thread AudioWorkletNode handles 16kHz capture and 24kHz playback scheduling with instant buffer flush on barge-in, automatically falling back to ScriptProcessorNode on older browsers.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>3. 80+ Connector Hub &amp; Spoke</h3>
-                <p>Read-only connectors (Calendar, Gmail, Drive, Keep, Notion, WhatsApp history, market data, research APIs) execute immediately. Outward sends, payments, and destructive actions remain gated behind explicit owner approval.</p>
+                <h3>3. 2-Token Standing Ephemeral Pool</h3>
+                <p>Two short-lived ephemeral tokens stay warm in memory, rotate cleanly on consumption, replenish in the background, and refresh ahead of expiry so tap-to-talk avoids cold token mint latency.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>4. Spoken Specialist Switching</h3>
-                <p>When launched from the Input Engine dock inside any web app, the Three-Bar Pulse icon morphs in-place into the live orb with that screen's compact specialist briefing preloaded — never covering the workspace.</p>
+                <h3>4. ElevenLabs WebRTC Auto-Failover</h3>
+                <p>LiveVoiceSession keeps ElevenLabs Conversational AI over WebRTC as a pluggable fallback. If Gemini Live fails to connect, failover switches cleanly with hardware AEC and late-result polling.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>5. Quiet-Moment Late Results</h3>
-                <p>Long-running background jobs never interrupt active speech. Results queue and inject cleanly during the next quiet window while connected, or land in Memory Hub if the session has already ended.</p>
+                <h3>5. Pointerdown Context-Keyed Prefetch</h3>
+                <p>Binding pointerdown warms the token pool and caches the active workspace snapshot keyed by contextKey before click fires, cutting perceived connect time to near zero.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>6. Zero-Button Liquid-Silver UI</h3>
-                <p>A custom WebGL2 fBm fluid shader renders a borderless glowing liquid-silver sphere on deep obsidian (#050608). One tap toggles the session; the Three-Bar Pulse signature icon anchors both the PWA and Input Engine.</p>
+                <h3>6. Live Mid-Call Context &amp; Mode Switching</h3>
+                <p>Calling switchContext(contextKey, mode) injects the updated workspace briefing and routing mode directly over the open WebSocket or WebRTC channel without dropping the call.</p>
               </article>
             </div>
           </section>
@@ -200,69 +220,81 @@
               <div class="lva-icon-showcase">
                 <img src="./favicon.svg?v=2" alt="Three-Bar Pulse signature icon" width="44" height="44" style="flex-shrink: 0;" />
                 <div>
-                  <h3 style="font-family: 'Caudex', Georgia, serif; margin: 0 0 4px 0; font-size: 18px; color: #0f172a;">Three-Bar Pulse Signature Icon &amp; WebGL2 Orb</h3>
-                  <p style="margin: 0; font-size: 14px; color: #475569;">Both <code>src/orb.js</code> (zero-dependency WebGL2 liquid-silver sphere) and <code>src/voice-session.js</code> (ElevenLabs WebRTC + late-result polling) are MIT-licensed and ready to drop into any web app.</p>
+                  <h3 style="font-family: 'Caudex', Georgia, serif; margin: 0 0 4px 0; font-size: 18px; color: #0f172a;">Pluggable Adapters &amp; Zero-Dependency WebGL2 Orb</h3>
+                  <p style="margin: 0; font-size: 14px; color: #475569;"><code>src/gemini-live-session.js</code> (16kHz/24kHz PCM, AudioWorkletNode, 2-token pool), <code>src/voice-session.js</code> (auto-failover + pointerdown prefetch + mid-call switchContext), and <code>src/orb.js</code> are MIT-licensed with zero external dependencies.</p>
                 </div>
               </div>
 
               <div class="editorial-card">
                 <div class="card-label-row">
-                  <span class="mono-label">Quickstart · Mount Orb + WebRTC Session</span>
+                  <span class="mono-label">Quickstart · Gemini Live Primary + ElevenLabs Fallback</span>
                   <span class="mono-hint">Zero framework lock-in</span>
                 </div>
                 <pre class="lva-code"><code>import { Conversation } from '@elevenlabs/client';
 import { mountLiquidSilverOrb } from './src/orb.js';
-import { LiveVoiceSession } from './src/voice-session.js';
+import { LiveVoiceSession, createAudioPipeline } from './src/voice-session.js';
 
 const orb = mountLiquidSilverOrb(document.getElementById('orb-canvas'));
-const session = new LiveVoiceSession({
-  sessionEndpoint: '/api/voice-session',
-  onMode: (mode) =&gt; orb.setState({ targetMode: mode === 'speaking' ? 1 : 0 }),
-  onUpdate: (u) =&gt; console.log('Late result delivered:', u.text),
+const pipeline = createAudioPipeline({
+  onPcmFrame: (pcm16) =&gt; session.geminiSession?.sendAudioFrame(pcm16),
 });
 
-await session.start({ Conversation, app: 'build', title: 'Active Workspace' });
-orb.setState({ connected: true });</code></pre>
+const session = new LiveVoiceSession({
+  provider: 'gemini-live',
+  autoFallback: true,
+  sessionEndpoint: '/api/voice-session',
+  gemini: { tokenEndpoint: '/api/gemini-live-token', audioPipeline: pipeline },
+  onMode: (mode) =&gt; orb.setState({ targetMode: mode === 'speaking' ? 1 : 0 }),
+  onProviderFailover: ({ from, to }) =&gt; console.warn(`Failover ${from} -&gt; ${to}`),
+});
+
+session.bindPointerdownPrefetch(document.getElementById('orb-wrap'), () =&gt; ({
+  contextKey: 'build:workspace',
+  app: 'build',
+}));
+
+await session.start({ Conversation, contextKey: 'build:workspace', mode: 'specialist' });
+await session.switchContext('research:brief', 'deep');</code></pre>
               </div>
             </div>
           </section>
 
-          <section id="connected-tools" class="voice-bottom-ecosystem" aria-label="Connected tools and open-source code" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid #e2e8f0; scroll-margin-top: 112px;">
+          <section id="connected-tools" class="voice-bottom-ecosystem" aria-label="Interconnections and open-source code" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid #e2e8f0; scroll-margin-top: 112px;">
             <div style="margin-bottom: 28px;">
               <h2 style="font-family: 'Caudex', Georgia, serif; font-size: 24px; font-weight: 700; color: #0f172a; margin: 0 0 8px 0;">
-                Connected Digital Brain Tools
+                Interconnections Across the Workspace Stack
               </h2>
               <p style="font-size: 15px; line-height: 1.6; color: #475569; margin: 0 0 18px 0; max-width: 680px;">
-                Live Voice Assistant handles direct browser WebRTC conversations inside my workspace. Phone calls (owner inbound, screened guest calls, and outbound calls) run separately through Call Agent.
+                Live Voice Assistant runs standalone or connects directly to Input Engine for pointerdown orb launch, Memory Hub for context snapshots and approvals, and MCP Connector Hub for 80+ spoken tool calls.
               </p>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
-                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #1d4ed8; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
-                  <div>
-                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Call Agent</h3>
-                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Three-lane telephony agent with persistent per-contact call and WhatsApp history.</p>
-                  </div>
-                  <div><a href="https://call.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #1d4ed8; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
-                </div>
                 <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #d97706; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
                   <div>
                     <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Input Engine</h3>
-                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Shared composer where the Three-Bar Pulse icon transforms in-place into this live orb.</p>
+                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Shared composer dock where Three-Bar Pulse triggers pointerdown prefetch and morphs in-place into this orb.</p>
                   </div>
                   <div><a href="https://input.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #d97706; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
                 </div>
                 <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #0284c7; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
                   <div>
-                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Digital Brain Architecture</h3>
-                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Portable Markdown memory, routing, and 80+ connector hub-and-spoke layer.</p>
+                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Memory Hub</h3>
+                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Supplies context-keyed workspace snapshots, receives late-result deliveries, and gates outward approvals.</p>
                   </div>
-                  <div><a href="https://brain.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #0284c7; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                  <div><a href="https://hub.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #0284c7; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
                 </div>
                 <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #4f46e5; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
                   <div>
-                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Multi-Node Agent Engine</h3>
-                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Standing warm workers, failover waterfall, and PC + cloud orchestration.</p>
+                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">MCP Connector Hub</h3>
+                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Hub-and-spoke gateway executing 80+ connector tools triggered mid-call while keeping spend and outreach gated.</p>
                   </div>
-                  <div><a href="https://engine.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #4f46e5; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                  <div><a href="https://mcp.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #4f46e5; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
+                </div>
+                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #1d4ed8; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                  <div>
+                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Call Agent</h3>
+                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Three-lane telephony agent handling phone calls separately with persistent per-contact call and WhatsApp history.</p>
+                  </div>
+                  <div><a href="https://call.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #1d4ed8; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
                 </div>
               </div>
             </div>
@@ -273,7 +305,7 @@ orb.setState({ connected: true });</code></pre>
                   Drop Live Voice Assistant Into Your Own App
                 </h2>
                 <p style="font-size: 14.5px; line-height: 1.6; color: #334155; margin: 0;">
-                  Sanitized MIT edition of the WebRTC voice interface I use daily: zero-dependency WebGL2 liquid-silver orb shader, transparent Three-Bar Pulse mark, and ElevenLabs Conversational AI WebRTC + late-result polling adapter.
+                  Sanitized MIT edition: Gemini Live 16kHz/24kHz PCM + AudioWorkletNode adapter, ElevenLabs WebRTC fallback, 2-token ephemeral pool, pointerdown prefetch, live mid-call context switching, and the zero-dependency WebGL2 liquid-silver orb.
                 </p>
               </div>
               <a href="https://github.com/mohd-km/live-voice-assistant" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 9px; background: #0f766e; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;">
@@ -286,7 +318,7 @@ orb.setState({ connected: true });</code></pre>
         <footer class="footer">
           <div class="footer-inner">
             <span class="footer-brand">Live Voice Assistant, by Mohammed KM</span>
-            <span class="footer-meta">Interactive WebGL2 orb prototype; sanitized open-source WebRTC architecture.</span>
+            <span class="footer-meta">Interactive WebGL2 orb prototype; sanitized open-source Gemini Live + WebRTC architecture.</span>
           </div>
         </footer>
       </div>
