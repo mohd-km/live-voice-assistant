@@ -1,7 +1,7 @@
 {
   "name": "live-voice-assistant",
-  "version": "1.1.0",
-  "description": "Zero-dependency browser-native WebRTC Live Voice Assistant with liquid-silver WebGL2 orb, standing token pool prefetch, hardware AEC barge-in, and quiet-moment late-result delivery.",
+  "version": "1.2.0",
+  "description": "Zero-dependency browser-native Live Voice Assistant with Gemini Live 16kHz/24kHz PCM WebSocket + AudioWorkletNode primary, ElevenLabs WebRTC fallback, 2-token ephemeral pool, pointerdown context prefetch, mid-call context switching, and liquid-silver WebGL2 orb.",
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
