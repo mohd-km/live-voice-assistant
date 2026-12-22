@@ -98,26 +98,11 @@
 
                 <div class="lva-toast" id="orb-toast" aria-live="polite">
                   <strong>Three-Bar Pulse -> Liquid-Silver Orb</strong>
-                  Press down on the sphere to warm the 2-token pool via pointerdown prefetch, then connect or switch contexts mid-call.
+                  Tap the sphere to connect, speak naturally, or switch workspace contexts mid-call.
                 </div>
               </div>
 
               <div class="lva-side">
-                <div class="editorial-card">
-                  <div class="card-label-row">
-                    <span class="mono-label">Transport Adapter &amp; 2-Token Ephemeral Pool</span>
-                    <span class="mono-hint" id="pool-telemetry">2/2 warm · AudioWorkletNode</span>
-                  </div>
-                  <div class="lva-pill-row" role="group" aria-label="Select voice transport provider">
-                    <button type="button" class="lva-pill" data-provider="gemini-live" aria-pressed="true">Gemini Live (16kHz/24kHz PCM)</button>
-                    <button type="button" class="lva-pill" data-provider="elevenlabs" aria-pressed="false">ElevenLabs (WebRTC Fallback)</button>
-                  </div>
-                  <div class="lva-pill-row" style="margin-top: 10px;">
-                    <button type="button" class="lva-pill" id="btn-failover">Simulate Auto-Failover</button>
-                    <button type="button" class="lva-pill" id="btn-rotate-pool">Rotate 2-Token Pool</button>
-                  </div>
-                </div>
-
                 <div class="editorial-card">
                   <div class="card-label-row">
                     <span class="mono-label">Voice State &amp; Barge-In</span>
@@ -138,10 +123,10 @@
                 <div class="editorial-card">
                   <div class="card-label-row">
                     <span class="mono-label">Live Mid-Call Context &amp; Mode Switching</span>
-                    <span class="mono-hint" id="prefetch-telemetry">pointerdown prefetch armed</span>
+                    <span class="mono-hint">Instant warm connect</span>
                   </div>
                   <p class="card-explain" style="margin: 0 0 10px 0;">
-                    Pressing down prefetches the context-keyed token before click. Switching context or mode mid-call updates the open session without dropping audio.
+                    Switch workspace context or routing mode mid-call without dropping the live voice session.
                   </p>
                   <div class="lva-pill-row" role="group" aria-label="Active workspace context">
                     <button type="button" class="lva-pill" data-app="memory" aria-pressed="true">Memory</button>
@@ -158,28 +143,51 @@
                   </div>
                 </div>
 
-                <div class="lva-metrics">
-                  <div class="lva-metric">
-                    <span class="lva-metric-k">Transport</span>
-                    <span class="lva-metric-v" id="metric-transport">Gemini Live PCM</span>
-                  </div>
-                  <div class="lva-metric">
-                    <span class="lva-metric-k">Audio Pipeline</span>
-                    <span class="lva-metric-v" id="metric-pipeline">16kHz / 24kHz Worklet</span>
-                  </div>
-                  <div class="lva-metric">
-                    <span class="lva-metric-k">Ephemeral Pool</span>
-                    <span class="lva-metric-v" id="metric-pool">2/2 Warm Tokens</span>
-                  </div>
-                </div>
+                <details class="editorial-card" id="lva-under-the-hood">
+                  <summary class="card-label-row" style="cursor: pointer; list-style: none;">
+                    <span class="mono-label">Under the Hood · Transport &amp; Event Trace</span>
+                    <span class="mono-hint">Expand details</span>
+                  </summary>
+                  <div style="display: grid; gap: 14px; margin-top: 12px;">
+                    <div>
+                      <div class="card-label-row">
+                        <span class="mono-label">Transport Adapter &amp; 2-Token Ephemeral Pool</span>
+                        <span class="mono-hint" id="pool-telemetry">2/2 warm · AudioWorkletNode</span>
+                      </div>
+                      <div class="lva-pill-row" role="group" aria-label="Select voice transport provider">
+                        <button type="button" class="lva-pill" data-provider="gemini-live" aria-pressed="true">Gemini Live (16kHz/24kHz PCM)</button>
+                        <button type="button" class="lva-pill" data-provider="elevenlabs" aria-pressed="false">ElevenLabs (WebRTC Fallback)</button>
+                      </div>
+                      <div class="lva-pill-row" style="margin-top: 10px;">
+                        <button type="button" class="lva-pill" id="btn-failover">Simulate Auto-Failover</button>
+                        <button type="button" class="lva-pill" id="btn-rotate-pool">Rotate 2-Token Pool</button>
+                      </div>
+                    </div>
 
-                <div class="editorial-card">
-                  <div class="card-label-row">
-                    <span class="mono-label">Session Event Trace</span>
-                    <span class="mono-hint">Live pipeline</span>
+                    <div class="lva-metrics">
+                      <div class="lva-metric">
+                        <span class="lva-metric-k">Transport</span>
+                        <span class="lva-metric-v" id="metric-transport">Gemini Live PCM</span>
+                      </div>
+                      <div class="lva-metric">
+                        <span class="lva-metric-k">Audio Pipeline</span>
+                        <span class="lva-metric-v" id="metric-pipeline">16kHz / 24kHz Worklet</span>
+                      </div>
+                      <div class="lva-metric">
+                        <span class="lva-metric-k">Ephemeral Pool</span>
+                        <span class="lva-metric-v" id="metric-pool">2/2 Warm Tokens</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="card-label-row">
+                        <span class="mono-label">Session Event Trace</span>
+                        <span class="mono-hint" id="prefetch-telemetry">pointerdown prefetch armed</span>
+                      </div>
+                      <ul class="lva-trace" id="lva-trace" aria-live="polite"></ul>
+                    </div>
                   </div>
-                  <ul class="lva-trace" id="lva-trace" aria-live="polite"></ul>
-                </div>
+                </details>
               </div>
             </div>
           </section>
