@@ -194,16 +194,16 @@ async function setMode(mode, { speakText = null, chime = false } = {}) {
       );
     }
     orbStateLabel.textContent = currentProvider === 'gemini-live'
-      ? 'Listening · 16kHz PCM Worklet'
-      : 'Listening · WebRTC + AEC';
+      ? 'Listening · Gemini Live'
+      : 'Listening · ElevenLabs Fallback';
     orb.setState({ connected: true, targetMode: 0 });
     setToast(`Listening · ${APP_BRIEFS[currentApp].label}`, APP_BRIEFS[currentApp].greeting);
   } else if (mode === 'speaking') {
     if (prevMode === 'idle') playChime(true);
     const line = speakText || SPEAK_LINES[currentApp];
     orbStateLabel.textContent = currentProvider === 'gemini-live'
-      ? 'Speaking · 24kHz PCM · barge-in armed'
-      : 'Speaking · WebRTC · barge-in armed';
+      ? 'Speaking · barge-in ready'
+      : 'Speaking · fallback · barge-in ready';
     orb.setState({ connected: true, targetMode: 1 });
     setToast('Speaking (Demo voice)', `"${line}"`);
     speakLine(line);
