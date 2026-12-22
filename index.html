@@ -55,10 +55,9 @@
                 <div aria-label="Live Voice Assistant views" class="voice-section-tabs" role="tablist">
                   <button aria-controls="panel-prototype" aria-current="location" aria-selected="true" class="mkm-secnav-link is-active" id="tab-prototype" role="tab" tabindex="0" type="button">Orb Prototype</button>
                   <button aria-controls="panel-architecture" aria-selected="false" class="mkm-secnav-link" id="tab-architecture" role="tab" tabindex="-1" type="button">How It Works</button>
-                  <button aria-controls="panel-code" aria-selected="false" class="mkm-secnav-link" id="tab-code" role="tab" tabindex="-1" type="button">Open-Source Code</button>
                 </div>
-                <a class="mkm-secnav-link" href="#connected-tools">Interconnections</a>
-                <a class="mkm-secnav-link" href="#open-source">Open-Source Repo</a>
+                <a class="mkm-secnav-link" href="#connected-tools">Connected Tools</a>
+                <a class="mkm-secnav-link" href="#open-source">Open-Source Repository</a>
               </div>
             </div>
           </nav>
@@ -222,9 +221,63 @@
             </div>
           </section>
 
-          <!-- Panel 3: Open-Source Code -->
-          <section aria-labelledby="tab-code" class="workspace" hidden id="panel-code" role="tabpanel">
-            <div style="display: grid; gap: 18px;">
+          <section id="connected-tools" class="voice-bottom-ecosystem" aria-labelledby="connected-tools-heading" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid #e2e8f0; scroll-margin-top: 112px;">
+            <div style="margin-bottom: 28px;">
+              <h2 id="connected-tools-heading" style="font-family: 'Caudex', Georgia, serif; font-size: 24px; font-weight: 700; color: #0f172a; margin: 0 0 8px 0;">
+                Connected Tools
+              </h2>
+              <p style="font-size: 15px; line-height: 1.6; color: #475569; margin: 0 0 18px 0; max-width: 680px;">
+                Live Voice Assistant runs standalone or connects directly to Input Engine for pointerdown orb launch, Memory Hub for context snapshots and approvals, and MCP Connector Hub for 80+ spoken tool calls.
+              </p>
+              <div class="surfaces-grid">
+                <article class="surface-card" style="--card-accent: #d97706;">
+                  <div>
+                    <h3>Input Engine</h3>
+                    <p>Shared composer dock where Three-Bar Pulse triggers pointerdown prefetch and morphs in-place into this orb.</p>
+                  </div>
+                  <div><a href="https://input.mohammed-km.in" class="surface-btn">View</a></div>
+                </article>
+                <article class="surface-card" style="--card-accent: #0284c7;">
+                  <div>
+                    <h3>Memory Hub</h3>
+                    <p>Supplies context-keyed workspace snapshots, receives late-result deliveries, and gates outward approvals.</p>
+                  </div>
+                  <div><a href="https://hub.mohammed-km.in" class="surface-btn">View</a></div>
+                </article>
+                <article class="surface-card" style="--card-accent: #4f46e5;">
+                  <div>
+                    <h3>MCP Connector Hub</h3>
+                    <p>Hub-and-spoke gateway executing 80+ connector tools triggered mid-call while keeping spend and outreach gated.</p>
+                  </div>
+                  <div><a href="https://mcp.mohammed-km.in" class="surface-btn">View</a></div>
+                </article>
+                <article class="surface-card" style="--card-accent: #1d4ed8;">
+                  <div>
+                    <h3>Call Agent</h3>
+                    <p>Three-lane telephony agent handling phone calls separately with persistent per-contact call and WhatsApp history.</p>
+                  </div>
+                  <div><a href="https://call.mohammed-km.in" class="surface-btn">View</a></div>
+                </article>
+              </div>
+            </div>
+
+          </section>
+
+          <section id="open-source" data-mkm-section aria-labelledby="open-source-heading" class="repo-section">
+            <div style="padding: 24px; border-radius: 14px; background: #f0fdfa; border: 1px solid #99f6e4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; scroll-margin-top: 112px;">
+              <div style="max-width: 620px;">
+                <h2 id="open-source-heading" style="font-family: 'Caudex', Georgia, serif; font-size: 21px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">
+                  Open-Source Repository
+                </h2>
+                <p style="font-size: 14.5px; line-height: 1.6; color: #334155; margin: 0;">
+                  Sanitized MIT edition: Gemini Live 16kHz/24kHz PCM + AudioWorkletNode adapter, ElevenLabs WebRTC fallback, 2-token ephemeral pool, pointerdown prefetch, live mid-call context switching, and the zero-dependency WebGL2 liquid-silver orb.
+                </p>
+              </div>
+              <a href="https://github.com/mohd-km/live-voice-assistant" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 9px; background: #0f766e; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: normal; text-align: center; max-width: 100%; box-sizing: border-box;">
+                View Open-Source Code on GitHub
+              </a>
+            </div>
+            <div id="panel-code" class="repo-quickstart">
               <div class="lva-icon-showcase">
                 <img src="./favicon.svg?v=2" alt="Three-Bar Pulse signature icon" width="44" height="44" style="flex-shrink: 0;" />
                 <div>
@@ -264,61 +317,6 @@ session.bindPointerdownPrefetch(document.getElementById('orb-wrap'), () =&gt; ({
 await session.start({ Conversation, contextKey: 'build:workspace', mode: 'specialist' });
 await session.switchContext('research:brief', 'deep');</code></pre>
               </div>
-            </div>
-          </section>
-
-          <section id="connected-tools" class="voice-bottom-ecosystem" aria-label="Interconnections and open-source code" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid #e2e8f0; scroll-margin-top: 112px;">
-            <div style="margin-bottom: 28px;">
-              <h2 style="font-family: 'Caudex', Georgia, serif; font-size: 24px; font-weight: 700; color: #0f172a; margin: 0 0 8px 0;">
-                Interconnections Across the Workspace Stack
-              </h2>
-              <p style="font-size: 15px; line-height: 1.6; color: #475569; margin: 0 0 18px 0; max-width: 680px;">
-                Live Voice Assistant runs standalone or connects directly to Input Engine for pointerdown orb launch, Memory Hub for context snapshots and approvals, and MCP Connector Hub for 80+ spoken tool calls.
-              </p>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
-                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #d97706; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
-                  <div>
-                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Input Engine</h3>
-                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Shared composer dock where Three-Bar Pulse triggers pointerdown prefetch and morphs in-place into this orb.</p>
-                  </div>
-                  <div><a href="https://input.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #d97706; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
-                </div>
-                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #0284c7; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
-                  <div>
-                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Memory Hub</h3>
-                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Supplies context-keyed workspace snapshots, receives late-result deliveries, and gates outward approvals.</p>
-                  </div>
-                  <div><a href="https://hub.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #0284c7; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
-                </div>
-                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #4f46e5; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
-                  <div>
-                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">MCP Connector Hub</h3>
-                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Hub-and-spoke gateway executing 80+ connector tools triggered mid-call while keeping spend and outreach gated.</p>
-                  </div>
-                  <div><a href="https://mcp.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #4f46e5; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
-                </div>
-                <div style="padding: 16px; border: 1px solid #e2e8f0; border-top: 3px solid #1d4ed8; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
-                  <div>
-                    <h3 style="font-family: 'Caudex', Georgia, serif; font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Call Agent</h3>
-                    <p style="font-size: 13.5px; line-height: 1.55; color: #475569; margin: 0;">Three-lane telephony agent handling phone calls separately with persistent per-contact call and WhatsApp history.</p>
-                  </div>
-                  <div><a href="https://call.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: #1d4ed8; color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a></div>
-                </div>
-              </div>
-            </div>
-
-            <div id="open-source" style="padding: 24px; border-radius: 14px; background: #f0fdfa; border: 1px solid #99f6e4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; scroll-margin-top: 112px;">
-              <div style="max-width: 620px;">
-                <h2 style="font-family: 'Caudex', Georgia, serif; font-size: 21px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">
-                  Drop Live Voice Assistant Into Your Own App
-                </h2>
-                <p style="font-size: 14.5px; line-height: 1.6; color: #334155; margin: 0;">
-                  Sanitized MIT edition: Gemini Live 16kHz/24kHz PCM + AudioWorkletNode adapter, ElevenLabs WebRTC fallback, 2-token ephemeral pool, pointerdown prefetch, live mid-call context switching, and the zero-dependency WebGL2 liquid-silver orb.
-                </p>
-              </div>
-              <a href="https://github.com/mohd-km/live-voice-assistant" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 9px; background: #0f766e; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: normal; text-align: center; max-width: 100%; box-sizing: border-box;">
-                View Open-Source Code on GitHub
-              </a>
             </div>
           </section>
         </main>
