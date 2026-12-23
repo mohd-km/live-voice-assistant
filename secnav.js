@@ -85,3 +85,14 @@
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('hashchange', scheduleUpdate);
 })();
+
+// Keep section links shareable while leaving in-page navigation out of history.
+document.addEventListener('click', event => {
+  const link = event.target.closest('.mkm-secnav a[href^="#"], .hero a[href^="#"], a[href="#prototype"]');
+  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById(link.hash.slice(1));
+  if (!section) return;
+  event.preventDefault();
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+});
