@@ -140,12 +140,12 @@ async function triggerPointerdownPrefetch(appKey) {
   updateTelemetryUI();
   if (prefetchTelemetry) {
     prefetchTelemetry.textContent = isWarmHit
-      ? `pointerdown hit · ${brief.contextKey} (${elapsedMs} ms)`
-      : `pointerdown primed · ${brief.contextKey} (${elapsedMs} ms)`;
+      ? `Details ready · ${brief.contextKey} (${elapsedMs} ms)`
+      : `Details prepared · ${brief.contextKey} (${elapsedMs} ms)`;
   }
   pushTrace(
     'Prefetch',
-    `pointerdown ${isWarmHit ? 'cache hit' : 'warmed'} for ${brief.contextKey} (${demoPool.stats().available}/2 pool ready).`
+    `Page details ${isWarmHit ? 'reused' : 'prepared'} for ${brief.contextKey} (${demoPool.stats().available}/2 pool ready).`
   );
 }
 
@@ -214,7 +214,7 @@ async function setMode(mode, { speakText = null, chime = false } = {}) {
     orbStateLabel.textContent = 'Warm worker running MCP tool';
     orb.setState({ connected: true, targetMode: 2 });
     setToast('Standing warm worker active', 'Querying MCP Connector Hub (80+ tools); quiet-moment delivery queued.');
-    pushTrace('MCP Hub', 'Dispatched to resident warm worker (0 ms cold start).');
+    pushTrace('MCP Hub', 'The sample action went to an available assistant.');
   }
   updateTelemetryUI();
 }
@@ -324,7 +324,7 @@ document.getElementById('btn-late-result').addEventListener('click', () => {
   const msg = 'Your background build finished and passed all checks.';
   setMode('speaking', { speakText: msg });
   setToast('Quiet-moment late result delivered', `"${msg}"`);
-  pushTrace('Late result', 'Poll picked up completed warm-worker output and spoke it during quiet window.');
+  pushTrace('Late result', 'The assistant read the completed result aloud when playback was quiet.');
 });
 
 const tabButtons = [...document.querySelectorAll('[role="tab"]')];
@@ -346,5 +346,5 @@ tabButtons.forEach(btn => {
 
 demoPool.warm().then(() => {
   updateTelemetryUI();
-  pushTrace('Ready', 'Gemini Live 16kHz/24kHz PCM + 2-token ephemeral pool warmed (2/2). Press down on orb to test pointerdown prefetch.');
+  pushTrace('Ready', 'The sample voice service is ready. Press the voice button to prepare details from the selected view.');
 });
