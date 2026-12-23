@@ -68,7 +68,8 @@
             <div class="hero-row">
               <div class="hero-text">
                 <h1 class="hero-title" id="hero-heading">Live Voice Assistant</h1>
-                <p class="hero-subtitle">Need to ask a question while your hands are busy? Tap the sphere below to try a voice conversation. You can interrupt or change topics as you go.</p>
+                <p class="hero-subtitle">Live Voice Assistant lets someone talk to an assistant in a browser while working in another app. It listens through the microphone and speaks its reply as the words arrive. If the person starts speaking again, playback stops so they can add a detail or correct a mistake.</p>
+                <p class="hero-subtitle">The app can share what is open on screen, such as a report or a task list. When the person switches views, the assistant can use the new information in the same conversation.</p>
               </div>
             </div>
           </section>
@@ -193,28 +194,28 @@
           <section aria-labelledby="tab-architecture" class="workspace" hidden id="panel-architecture" role="tabpanel">
             <div class="lva-arch-grid">
               <article class="lva-arch-card">
-                <h3>1. Gemini Live 16kHz / 24kHz PCM WebSocket</h3>
-                <p>Primary adapter opens a direct BidiGenerateContent WebSocket with configurable endpoint, model, and setup payload. Microphone audio streams as 16kHz signed PCM and model speech plays back at 24kHz.</p>
+                <h3>1. A live audio connection</h3>
+                <p>The browser sends small pieces of microphone audio to Gemini Live. It starts playing the spoken answer as soon as the first piece comes back, while the rest is still arriving.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>2. AudioWorkletNode + Clean Fallback</h3>
-                <p>Off-main-thread AudioWorkletNode handles 16kHz capture and 24kHz playback scheduling with instant buffer flush on barge-in, automatically falling back to ScriptProcessorNode on older browsers.</p>
+                <h3>2. Listening while the page is busy</h3>
+                <p>The browser handles sound separately from most of the work of drawing the page. That helps keep speech steady while the person scrolls or opens a report.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>3. 2-Token Standing Ephemeral Pool</h3>
-                <p>Two short-lived ephemeral tokens stay warm in memory, rotate cleanly on consumption, replenish in the background, and refresh ahead of expiry so tap-to-talk avoids cold token mint latency.</p>
+                <h3>3. A temporary pass for each conversation</h3>
+                <p>The app prepares short-lived passes so the browser can connect without storing a permanent key. Once a pass is used, the app prepares a replacement for the next conversation.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>4. ElevenLabs WebRTC Auto-Failover</h3>
-                <p>LiveVoiceSession keeps ElevenLabs Conversational AI over WebRTC as a pluggable fallback. If Gemini Live fails to connect, failover switches cleanly with hardware AEC and late-result polling.</p>
+                <h3>4. A second voice service</h3>
+                <p>If the first service cannot connect, the app can try ElevenLabs instead. The person can keep using the same microphone and playback controls.</p>
               </article>
               <article class="lva-arch-card">
-                <h3>5. Pointerdown Context-Keyed Prefetch</h3>
-                <p>Binding pointerdown warms the token pool and caches the active workspace snapshot keyed by contextKey before click fires, cutting perceived connect time to near zero.</p>
+                <h3>5. Preparing the first question</h3>
+                <p>As soon as someone presses the voice button, the app starts gathering details from the current view. That gives the assistant a starting point for a question like “What changed in this report?”</p>
               </article>
               <article class="lva-arch-card">
-                <h3>6. Live Mid-Call Context &amp; Mode Switching</h3>
-                <p>Calling switchContext(contextKey, mode) injects the updated workspace briefing and routing mode directly over the open WebSocket or WebRTC channel without dropping the call.</p>
+                <h3>6. Following a change of topic</h3>
+                <p>When the person moves from a report to a task list, the app can send the new details over the open connection. The next question can refer to the list without starting another call.</p>
               </article>
             </div>
           </section>
