@@ -9,12 +9,12 @@
     <title>Live Voice Assistant | Mohammed KM</title>
     <meta
       name="description"
-      content="Direct Gemini Live 16kHz/24kHz PCM WebSocket + AudioWorkletNode voice assistant with ElevenLabs WebRTC automatic fallback, 2-token ephemeral pool, pointerdown context prefetch, live mid-call context switching, and a borderless liquid-silver WebGL2 orb."
+      content="A browser voice assistant that lets you interrupt a reply and continue the conversation as the connected app changes views."
     />
     <meta property="og:title" content="Live Voice Assistant | Mohammed KM" />
     <meta
       property="og:description"
-      content="Direct Gemini Live 16kHz/24kHz PCM WebSocket + AudioWorkletNode voice assistant with ElevenLabs WebRTC automatic fallback, 2-token ephemeral pool, pointerdown context prefetch, and live mid-call context switching."
+      content="A browser voice assistant that lets you interrupt a reply and continue the conversation as the connected app changes views."
     />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,9 +23,9 @@
       href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <script src="./secnav.js" defer></script>
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./showcase.css" />
+    <script src="./secnav.js?v=20261223-lg1" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261223-lg1" />
+    <link rel="stylesheet" href="./showcase.css?v=20261223-lg1" />
   </head>
   <body>
     <div id="root">
@@ -68,8 +68,8 @@
             <div class="hero-row">
               <div class="hero-text">
                 <h1 class="hero-title" id="hero-heading">Live Voice Assistant</h1>
-                <p class="hero-subtitle">Live Voice Assistant lets someone talk to an assistant in a browser while working in another app. It listens through the microphone and speaks its reply as the words arrive. If the person starts speaking again, playback stops so they can add a detail or correct a mistake.</p>
-                <p class="hero-subtitle">The app can share what is open on screen, such as a report or a task list. When the person switches views, the assistant can use the new information in the same conversation.</p>
+                <p class="hero-subtitle">I built a browser voice assistant that starts speaking as the reply arrives. If I interrupt to correct a number, playback stops and I can finish the question.</p>
+                <p class="hero-subtitle">The app can send details from the report I’m reading. When I move to a task list, it can update those details over the same connection. I can ask what’s due next without restarting the call or reading the list aloud.</p>
               </div>
             </div>
           </section>
@@ -95,8 +95,8 @@
                 </div>
 
                 <div class="lva-toast" id="orb-toast" aria-live="polite">
-                  <strong>Three-Bar Pulse -> Liquid-Silver Orb</strong>
-                  Tap the sphere to connect, speak naturally, or switch workspace contexts mid-call.
+                  <strong>Voice button and call indicator</strong>
+                  Use the voice button to connect and speak.
                 </div>
               </div>
 
@@ -120,11 +120,11 @@
 
                 <div class="editorial-card">
                   <div class="card-label-row">
-                    <span class="mono-label">Live Mid-Call Context &amp; Mode Switching</span>
+                    <span class="mono-label">Switch views during a call</span>
                     <span class="mono-hint">Instant warm connect</span>
                   </div>
                   <p class="card-explain" style="margin: 0 0 10px 0;">
-                    Switch workspace context or routing mode mid-call without dropping the live voice session.
+                    Start a call from a report, then switch to a task list. The app prepares the report details as you press the voice button and sends the new selection during the call.
                   </p>
                   <div class="lva-pill-row" role="group" aria-label="Active workspace context">
                     <button type="button" class="lva-pill" data-app="memory" aria-pressed="true">Memory</button>
@@ -180,7 +180,7 @@
                     <div>
                       <div class="card-label-row">
                         <span class="mono-label">Session Event Trace</span>
-                        <span class="mono-hint" id="prefetch-telemetry">pointerdown prefetch armed</span>
+                        <span class="mono-hint" id="prefetch-telemetry">Ready to prepare page details</span>
                       </div>
                       <ul class="lva-trace" id="lva-trace" aria-live="polite"></ul>
                     </div>
@@ -195,27 +195,27 @@
             <div class="lva-arch-grid">
               <article class="lva-arch-card">
                 <h3>1. A live audio connection</h3>
-                <p>The browser sends small pieces of microphone audio to Gemini Live. It starts playing the spoken answer as soon as the first piece comes back, while the rest is still arriving.</p>
+                <p>The browser plays audio in small pieces.</p>
               </article>
               <article class="lva-arch-card">
                 <h3>2. Listening while the page is busy</h3>
-                <p>The browser handles sound separately from most of the work of drawing the page. That helps keep speech steady while the person scrolls or opens a report.</p>
+                <p>It processes sound separately from page updates.</p>
               </article>
               <article class="lva-arch-card">
                 <h3>3. A temporary pass for each conversation</h3>
-                <p>The app prepares short-lived passes so the browser can connect without storing a permanent key. Once a pass is used, the app prepares a replacement for the next conversation.</p>
+                <p>Short-lived access lets it connect without keeping a permanent key.</p>
               </article>
               <article class="lva-arch-card">
                 <h3>4. A second voice service</h3>
-                <p>If the first service cannot connect, the app can try ElevenLabs instead. The person can keep using the same microphone and playback controls.</p>
+                <p>If the first voice service cannot connect, a configured backup can take over.</p>
               </article>
               <article class="lva-arch-card">
                 <h3>5. Preparing the first question</h3>
-                <p>As soon as someone presses the voice button, the app starts gathering details from the current view. That gives the assistant a starting point for a question like “What changed in this report?”</p>
+                <p>The app prepares the report details as you press the voice button.</p>
               </article>
               <article class="lva-arch-card">
                 <h3>6. Following a change of topic</h3>
-                <p>When the person moves from a report to a task list, the app can send the new details over the open connection. The next question can refer to the list without starting another call.</p>
+                <p>When you switch views, the app sends the new selection during the call.</p>
               </article>
             </div>
           </section>
@@ -226,7 +226,7 @@
                 Connected Tools
               </h2>
               <p style="font-size: 15px; line-height: 1.6; color: #475569; margin: 0 0 18px 0; max-width: 680px;">
-                Live Voice Assistant runs standalone or connects directly to Input Engine for pointerdown orb launch, Memory Hub for context snapshots and approvals, and MCP Connector Hub for 80+ spoken tool calls.
+                The voice interface can run on its own. A connected app supplies the selected information and decides which actions the assistant can request.
               </p>
               <div class="surfaces-grid">
                 <article class="surface-card" style="--card-accent: #d97706;">
@@ -293,7 +293,7 @@
                   Open-Source Repository
                 </h2>
                 <p style="font-size: 14.5px; line-height: 1.6; color: #334155; margin: 0;">
-                  Sanitized MIT edition: Gemini Live 16kHz/24kHz PCM + AudioWorkletNode adapter, ElevenLabs WebRTC fallback, 2-token ephemeral pool, pointerdown prefetch, live mid-call context switching, and the zero-dependency WebGL2 liquid-silver orb.
+                  The repository includes examples for two voice services.
                 </p>
               </div>
               <a href="https://github.com/mohd-km/live-voice-assistant" target="_blank" rel="noopener noreferrer" class="oss-cta">
@@ -302,10 +302,10 @@
             </div>
             <div id="panel-code" class="repo-quickstart">
               <div class="lva-icon-showcase">
-                <img src="./favicon.svg?v=2" alt="Three-Bar Pulse signature icon" width="44" height="44" style="flex-shrink: 0;" />
+                <img src="./favicon.svg?v=2" alt="Voice button icon" width="44" height="44" style="flex-shrink: 0;" />
                 <div>
                   <h3 style="font-family: 'Caudex', Georgia, serif; margin: 0 0 4px 0; font-size: 18px; color: #0f172a;">Pluggable Adapters &amp; Zero-Dependency WebGL2 Orb</h3>
-                  <p style="margin: 0; font-size: 14px; color: #475569;"><code>src/gemini-live-session.js</code> (16kHz/24kHz PCM, AudioWorkletNode, 2-token pool), <code>src/voice-session.js</code> (auto-failover + pointerdown prefetch + mid-call switchContext), and <code>src/orb.js</code> are MIT-licensed with zero external dependencies.</p>
+                  <p style="margin: 0; font-size: 14px; color: #475569;">The repository includes sample voice-service connections and the browser controls for starting a call, changing views and interrupting playback.</p>
                 </div>
               </div>
 
@@ -352,6 +352,6 @@ await session.switchContext('research:brief', 'deep');</code></pre>
         </footer>
       </div>
     </div>
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v=20261223-lg1"></script>
   </body>
 </html>
