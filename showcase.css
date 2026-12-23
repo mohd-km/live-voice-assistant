@@ -1,3 +1,7 @@
+body {
+  line-height: 1.6;
+}
+
 .lva-proto-grid {
   display: grid;
   grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
@@ -272,7 +276,7 @@
     min-width: 0;
   }
   .mkm-brand-name {
-    font-size: clamp(14.5px, 4.1vw, 17px);
+    font-size: 21px;
     line-height: 1.18;
   }
   .mkm-topbar-projects {
@@ -402,12 +406,15 @@
 
 /* Keep both destinations together at the foot of each card. */
 .surface-card { display: flex; flex-direction: column; min-width: 0; }
-.surface-card p { font-size: 15px; line-height: 1.55; }
+.surface-card p { font-size: 15px; line-height: 1.6; }
 .hero .hero-text { width: 100%; max-width: none; }
-.hero :is(.hero-thesis, .hero-subtitle, .hero-note) {
-  max-width: 880px; font-size: 17px; line-height: 1.6; text-wrap: wrap;
+.hero .hero-subtitle {
+  max-width: 880px;
+  font-family: var(--mkm-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  text-wrap: wrap;
 }
-.hero .hero-note { font-size: 16px; }
 
 /* Connected Tools */
 .surface-card:has(> .surface-card-actions) {
