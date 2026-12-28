@@ -30,6 +30,13 @@ Private credentials and internal bridges are stripped out so any developer can d
 
 ## Quickstart
 
+```bash
+git clone https://github.com/mohd-km/live-voice-assistant.git
+cd live-voice-assistant
+```
+
+For browser apps without a bundler, map `@elevenlabs/client` with an `<script type="importmap">` pointing at an ESM CDN (for example, `https://esm.sh/@elevenlabs/client`), or install it locally with `npm install @elevenlabs/client` when using a bundler.
+
 ```js
 import { Conversation } from '@elevenlabs/client';
 import { mountLiquidSilverOrb } from './src/orb.js';
@@ -75,6 +82,32 @@ orb.setState({ connected: true });
 await session.switchContext('research:brief', 'deep');
 ```
 
+### Expected `/api/*` endpoint JSON shapes
+
+- **`POST /api/gemini-live-token`** (`gemini.tokenEndpoint`) — receives `{ provider, model, contextKey, context }` and returns:
+
+```json
+{
+  "token": "<ephemeral-gemini-token>",
+  "wsUrl": "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.BidiGenerateContent",
+  "expiresAt": 1735344000000
+}
+```
+
+  (`token` may also be returned as `ephemeralToken` or `accessToken`; `wsUrl` and epoch-ms `expiresAt` are optional.)
+
+- **`POST /api/voice-session`** (`sessionEndpoint` for ElevenLabs fallback) — receives `{ app, title, tab, entityType, entityId, contextKey }` and returns:
+
+```json
+{
+  "conversationToken": "<elevenlabs-webrtc-token>",
+  "callRef": "<call-reference-id>",
+  "dynamicVariables": { "app": "build" }
+}
+```
+
+  While connected, `GET /api/voice-session?action=poll&callRef=<callRef>` returns `{ "updates": [{ "text": "..." }] }` for late-result polling.
+
 ## Interconnections
 
 `live-voice-assistant` works standalone or wired into the surrounding open-source workspace stack:
@@ -94,7 +127,7 @@ await session.switchContext('research:brief', 'deep');
 
 ```bash
 npm test
-python3 -m http.server 8000
+npm run preview
 ```
 
 ## License
