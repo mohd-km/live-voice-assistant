@@ -120,6 +120,30 @@ Six tools you can declare on a Gemini Live session (`operatorToolDeclarations()`
 
 `src/project-scope.js` keeps the active project and function across turns (`createProjectScope()`) and refuses calls that name another project. `createBackgroundRunner()` waits 5500 ms for a result, then returns a running reference so the call keeps moving, and speaks the finished result once the session is idle.
 
+In `app.js`, `createRuntimeToolDispatcher()` wires all six operator tools behind `createProjectScope()` and `createBackgroundRunner()`. It is opt-in and disabled by default (`enabled: false`), returning `operator_tools_disabled` and an empty `declarations` list until enabled explicitly. `readOperatorConfig(env)` parses the settings below without touching globals, and the showcase entrypoint updates the active scope on app/mode switches and flushes queued spoken updates when playback returns to idle or listening.
+
+```js
+import { createRuntimeToolDispatcher, readOperatorConfig } from './app.js';
+
+const config = readOperatorConfig({
+  OPERATOR_TOOLS_ENABLED: 'true',
+  BRIDGE_URL: 'https://bridge.example.com',
+  BRIDGE_TOKEN: 'your-token',
+  BACKGROUND_WAIT_CAP_MS: '5500',
+  MACHINES: 'laptop,server',
+});
+
+const dispatcher = createRuntimeToolDispatcher({
+  ...config,
+  project: 'build',
+  fn: 'specialist',
+  isIdle: () => true,
+  speak: (line) => console.log(line),
+});
+
+const result = await dispatcher.dispatch('switch_machine', { machine: 'server' });
+```
+
 ## Configuration
 
 Copy `.env.example` to `.env` (or set the same names in your host). The browser code itself has no secrets; these values belong to the small backend that mints tokens.
@@ -129,6 +153,7 @@ Copy `.env.example` to `.env` (or set the same names in your host). The browser 
 | `GEMINI_API_KEY`, `GEMINI_LIVE_MODEL` | Gemini Live primary session and the model to use |
 | `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` | ElevenLabs WebRTC fallback |
 | `TOKEN_POOL_SIZE`, `TOKEN_TTL_MS` | Standing ephemeral token pool size and lifetime |
+| `OPERATOR_TOOLS_ENABLED` | Opt-in flag (`true` or `false`) for the runtime operator tool dispatcher (default `false`) |
 | `BRIDGE_URL`, `BRIDGE_TOKEN` | Bridge used by the operator tools |
 | `MCP_GATEWAY_URL`, `MCP_GATEWAY_TOKEN` | Optional tool gateway for spoken tool calls |
 | `BACKGROUND_WAIT_CAP_MS` | How long a tool may block the call before it runs in the background |
