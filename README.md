@@ -12,21 +12,22 @@ Private credentials and internal bridges are stripped out so any developer can d
 
 ## Adapter architecture
 
-1. **Gemini Live primary (16kHz input / 24kHz output PCM WebSocket)** — `GeminiLiveSession` opens a direct `BidiGenerateContent` WebSocket with configurable endpoint, model, and setup payload. Microphone audio is resampled to signed 16-bit 16kHz PCM (`audio/pcm;rate=16000`) and model audio streams back as 24kHz PCM (`audio/pcm;rate=24000`).
-2. **`AudioWorkletNode` pipeline with clean browser fallback** — `createAudioPipeline()` runs capture through an `AudioWorkletNode` processor (inline Blob module or custom URL) and schedules 24kHz playback with instant `flushPlayback()` on barge-in, automatically falling back to `ScriptProcessorNode` when `AudioWorkletNode` is unavailable.
-3. **2-token standing ephemeral pool** — `createEphemeralTokenPool({ size: 2 })` keeps 2 warm short-lived tokens in RAM, rotates on consumption, replenishes in the background, and refreshes tokens before expiry so tap-to-talk avoids cold mint latency.
-4. **ElevenLabs WebRTC automatic fallback** — `LiveVoiceSession` accepts `provider: 'gemini-live' | 'elevenlabs'` with `autoFallback: true`. If Gemini Live fails to connect, it fails over cleanly to ElevenLabs Conversational AI over WebRTC with hardware acoustic echo cancellation and quiet-moment late-result polling.
-5. **`pointerdown` context-keyed prefetch** — `bindPointerdownPrefetch(element, getContext)` warms the token pool and caches the active context snapshot keyed by `contextKey` on `pointerdown` before `click` fires.
-6. **Live mid-call context and mode switching** — `switchContext(contextKey, mode)` updates the active workspace context and routing mode mid-session over the open WebSocket (`clientContent`, `turnComplete: false`) or ElevenLabs contextual update channel without dropping the call.
+1. **Gemini Live primary (16kHz input / 24kHz output PCM WebSocket)**: `GeminiLiveSession` opens a direct `BidiGenerateContent` WebSocket with configurable endpoint, model, and setup payload. Microphone audio is resampled to signed 16-bit 16kHz PCM (`audio/pcm;rate=16000`) and model audio streams back as 24kHz PCM (`audio/pcm;rate=24000`).
+2. **`AudioWorkletNode` pipeline with clean browser fallback**: `createAudioPipeline()` runs capture through an `AudioWorkletNode` processor (inline Blob module or custom URL) and schedules 24kHz playback with instant `flushPlayback()` on barge-in, automatically falling back to `ScriptProcessorNode` when `AudioWorkletNode` is unavailable.
+3. **2-token standing ephemeral pool**: `createEphemeralTokenPool({ size: 2 })` keeps 2 warm short-lived tokens in RAM, rotates on consumption, replenishes in the background, and refreshes tokens before expiry so tap-to-talk avoids cold mint latency.
+4. **ElevenLabs WebRTC automatic fallback**: `LiveVoiceSession` accepts `provider: 'gemini-live' | 'elevenlabs'` with `autoFallback: true`. If Gemini Live fails to connect, it fails over cleanly to ElevenLabs Conversational AI over WebRTC with hardware acoustic echo cancellation and quiet-moment late-result polling.
+5. **`pointerdown` context-keyed prefetch**: `bindPointerdownPrefetch(element, getContext)` warms the token pool and caches the active context snapshot keyed by `contextKey` on `pointerdown` before `click` fires.
+6. **Live mid-call context and mode switching**: `switchContext(contextKey, mode)` updates the active workspace context and routing mode mid-session over the open WebSocket (`clientContent`, `turnComplete: false`) or ElevenLabs contextual update channel without dropping the call.
 
 ## Files
 
-- `src/gemini-live-session.js` — `GeminiLiveSession`, 16kHz/24kHz PCM framing & resampling helpers, `AudioWorkletNode` + fallback pipeline, and 2-token ephemeral pool
-- `src/voice-session.js` — `LiveVoiceSession` orchestrator (`gemini-live` primary -> `elevenlabs` WebRTC fallback), `pointerdown` context-keyed prefetch, mid-call `switchContext()`, and `createTokenPool()`
-- `src/orb.js` — Zero-dependency WebGL2 liquid-silver sphere renderer (with Canvas 2D fallback)
-- `test/gemini-live-session.test.mjs` & `test/voice-session.test.mjs` — Zero-dependency Node.js unit tests (`npm test`)
-- `favicon.svg` / `favicon.png` — Transparent pure-black Three-Bar Pulse signature mark
-- `index.html`, `app.js`, `showcase.css`, `styles.css`, `secnav.js` — Interactive showcase (`talk.mohammed-km.in`)
+- `src/gemini-live-session.js`: `GeminiLiveSession`, 16kHz/24kHz PCM framing & resampling helpers, `AudioWorkletNode` + fallback pipeline, and 2-token ephemeral pool
+- `src/voice-session.js`: `LiveVoiceSession` orchestrator (`gemini-live` primary -> `elevenlabs` WebRTC fallback), `pointerdown` context-keyed prefetch, mid-call `switchContext()`, and `createTokenPool()`
+- `src/orb.js`: Zero-dependency WebGL2 liquid-silver sphere renderer (with Canvas 2D fallback)
+- `src/operator-tools.js` and `src/project-scope.js`: voice operator tools, project scoping and the background wait cap
+- `test/*.test.mjs`: Zero-dependency Node.js unit tests (`npm test`)
+- `favicon.svg` / `favicon.png`: Transparent pure-black Three-Bar Pulse signature mark
+- `index.html`, `app.js`, `showcase.css`, `styles.css`, `secnav.js`: Interactive showcase (`talk.mohammed-km.in`)
 
 ## Quickstart
 
@@ -84,7 +85,7 @@ await session.switchContext('research:brief', 'deep');
 
 ### Expected `/api/*` endpoint JSON shapes
 
-- **`POST /api/gemini-live-token`** (`gemini.tokenEndpoint`) — receives `{ provider, model, contextKey, context }` and returns:
+- **`POST /api/gemini-live-token`** (`gemini.tokenEndpoint`), receives `{ provider, model, contextKey, context }` and returns:
 
 ```json
 {
@@ -96,7 +97,7 @@ await session.switchContext('research:brief', 'deep');
 
   (`token` may also be returned as `ephemeralToken` or `accessToken`; `wsUrl` and epoch-ms `expiresAt` are optional.)
 
-- **`POST /api/voice-session`** (`sessionEndpoint` for ElevenLabs fallback) — receives `{ app, title, tab, entityType, entityId, contextKey }` and returns:
+- **`POST /api/voice-session`** (`sessionEndpoint` for ElevenLabs fallback), receives `{ app, title, tab, entityType, entityId, contextKey }` and returns:
 
 ```json
 {
@@ -108,13 +109,38 @@ await session.switchContext('research:brief', 'deep');
 
   While connected, `GET /api/voice-session?action=poll&callRef=<callRef>` returns `{ "updates": [{ "text": "..." }] }` for late-result polling.
 
+## Voice operator tools
+
+Six tools you can declare on a Gemini Live session (`operatorToolDeclarations()` in `src/operator-tools.js`). Every backend is injected, so they run against your own bridge, store and alerts:
+
+- **`brief_me`**: builds a decision deck that reads out in 90 seconds or less with no model call. Each fullscreen stage card has Retry, Approve and Open taps.
+- **`dispatch_parallel`**: starts up to five tasks at once and binds a completion alert to each run.
+- **`configure_project_view`**: changes dashboard settings by voice. Only `title`, `pinned`, `hidden`, `order` and `layout` can change.
+- **`handoff_to_ide`**, **`log_friction`** and **`switch_machine`**: hand the project to your IDE, record what slowed you down, and choose which machine runs the work.
+
+`src/project-scope.js` keeps the active project and function across turns (`createProjectScope()`) and refuses calls that name another project. `createBackgroundRunner()` waits 5500 ms for a result, then returns a running reference so the call keeps moving, and speaks the finished result once the session is idle.
+
+## Configuration
+
+Copy `.env.example` to `.env` (or set the same names in your host). The browser code itself has no secrets; these values belong to the small backend that mints tokens.
+
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY`, `GEMINI_LIVE_MODEL` | Gemini Live primary session and the model to use |
+| `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` | ElevenLabs WebRTC fallback |
+| `TOKEN_POOL_SIZE`, `TOKEN_TTL_MS` | Standing ephemeral token pool size and lifetime |
+| `BRIDGE_URL`, `BRIDGE_TOKEN` | Bridge used by the operator tools |
+| `MCP_GATEWAY_URL`, `MCP_GATEWAY_TOKEN` | Optional tool gateway for spoken tool calls |
+| `BACKGROUND_WAIT_CAP_MS` | How long a tool may block the call before it runs in the background |
+| `MACHINES` | Comma-separated machine names for `switch_machine` |
+
 ## Interconnections
 
 `live-voice-assistant` works standalone or wired into the surrounding open-source workspace stack:
 
-- **[Input Engine](https://input.mohammed-km.in)** (`mohd-km/input-engine`) — Shared composer dock where the Three-Bar Pulse button binds `bindPointerdownPrefetch()` and morphs in-place into the live orb with the active screen's `contextKey` preloaded.
-- **[Memory Hub](https://hub.mohammed-km.in)** (`mohd-km/memory-hub`) — Serves workspace context snapshots for `contextKey` prefetches, receives late-result updates after hang-up, and holds approval gates for outward actions.
-- **[MCP Connector Hub](https://mcp.mohammed-km.in)** (`mohd-km/mcp-connector-hub`) — Executes read-only tool calls triggered mid-call across 80+ connectors while keeping outward sends and spend behind explicit confirmation.
+- **[Input Engine](https://input.mohammed-km.in)** (`mohd-km/input-engine`), Shared composer dock where the Three-Bar Pulse button binds `bindPointerdownPrefetch()` and morphs in-place into the live orb with the active screen's `contextKey` preloaded.
+- **[Memory Hub](https://hub.mohammed-km.in)** (`mohd-km/memory-hub`), Serves workspace context snapshots for `contextKey` prefetches, receives late-result updates after hang-up, and holds approval gates for outward actions.
+- **[MCP Connector Hub](https://mcp.mohammed-km.in)** (`mohd-km/mcp-connector-hub`), Executes read-only tool calls triggered mid-call across 80+ connectors while keeping outward sends and spend behind explicit confirmation.
 
 ### Connecting them in your own stack
 
