@@ -1,5 +1,126 @@
 import { mountLiquidSilverOrb } from './src/orb.js';
 import { createEphemeralTokenPool } from './src/gemini-live-session.js';
+import { createOperatorTools, operatorToolDeclarations } from './src/operator-tools.js';
+import { createProjectScope, createBackgroundRunner, DEFAULT_WAIT_CAP_MS } from './src/project-scope.js';
+
+export const OPERATOR_TOOL_NAMES = Object.freeze([
+  'brief_me',
+  'dispatch_parallel',
+  'configure_project_view',
+  'handoff_to_ide',
+  'log_friction',
+  'switch_machine',
+]);
+
+/**
+ * Reads opt-in operator tool settings from an environment map without touching globals.
+ * Disabled by default so existing sessions behave identically until explicitly opted in.
+ */
+export function readOperatorConfig(env = {}) {
+  const rawCap = Number(env.BACKGROUND_WAIT_CAP_MS);
+  const waitCapMs = Number.isFinite(rawCap) && rawCap > 0 ? rawCap : DEFAULT_WAIT_CAP_MS;
+  const machines = String(env.MACHINES || '')
+    .split(',')
+    .map(name => name.trim())
+    .filter(Boolean);
+  const token = String(env.BRIDGE_TOKEN || '').trim();
+  return Object.freeze({
+    enabled: String(env.OPERATOR_TOOLS_ENABLED || '').toLowerCase() === 'true',
+    bridgeUrl: String(env.BRIDGE_URL || '').trim(),
+    authHeaders: () => (token ? { authorization: `Bearer ${token}` } : {}),
+    waitCapMs,
+    machines,
+  });
+}
+
+/**
+ * Wires the six voice operator tools behind active project/function scoping and the
+ * non-blocking background wait cap. Calls are refused unless `enabled: true` is passed.
+ */
+export function createRuntimeToolDispatcher({
+  enabled = false,
+  project = null,
+  fn = null,
+  waitCapMs = DEFAULT_WAIT_CAP_MS,
+  bridgeUrl = '',
+  fetchImpl = globalThis.fetch,
+  authHeaders = () => ({}),
+  viewStore = null,
+  alerts = null,
+  machines = [],
+  onMachine = () => {},
+  getItems = async () => [],
+  isIdle = () => true,
+  speak = () => {},
+  setTimer = setTimeout,
+  clearTimer = clearTimeout,
+  scope = null,
+  backgroundRunner = null,
+  tools = null,
+} = {}) {
+  const activeScope = scope || createProjectScope({ project, fn });
+  const runner = backgroundRunner || createBackgroundRunner({
+    waitCapMs,
+    isIdle,
+    speak,
+    setTimer,
+    clearTimer,
+  });
+  const operatorTools = tools || createOperatorTools({
+    bridgeUrl,
+    fetchImpl,
+    authHeaders,
+    viewStore,
+    alerts,
+    machines,
+    onMachine,
+    getItems,
+  });
+
+  const scopedHandlers = new Map(
+    OPERATOR_TOOL_NAMES.map(name => [
+      name,
+      activeScope.wrap(args => operatorTools[name](args)),
+    ]),
+  );
+
+  return Object.freeze({
+    enabled: Boolean(enabled),
+    scope: activeScope,
+    runner,
+    tools: operatorTools,
+    declarations: enabled ? operatorToolDeclarations() : [],
+    getScope: () => activeScope.get(),
+    setScope: next => activeScope.set(next),
+    flushPending: () => runner.flush(),
+    get pendingUpdates() { return runner.pending; },
+    async dispatch(toolName, args = {}) {
+      if (!enabled) {
+        return {
+          ok: false,
+          code: 'operator_tools_disabled',
+          message: 'Operator tools are disabled.',
+        };
+      }
+      const handler = scopedHandlers.get(toolName);
+      if (!handler) {
+        return {
+          ok: false,
+          code: 'unknown_tool',
+          message: `Unknown operator tool: ${String(toolName)}.`,
+        };
+      }
+      const runResult = await runner.run(toolName, () => handler(args));
+      if (runResult.status === 'done') return runResult.result;
+      return {
+        ok: false,
+        status: runResult.status,
+        ref: runResult.ref,
+        speech: runResult.speech,
+      };
+    },
+  });
+}
 
 const APP_BRIEFS = {
   memory: { label: 'Memory', contextKey: 'memory:tasks', greeting: 'Memory loaded. Tasks, approvals, and calendar are ready. What do you need?' },
@@ -25,6 +146,7 @@ const SPEAK_LINES = {
   health: 'Your Health log is current for today inside the private boundary. Ready for your next check-in.',
 };
 
+function bootShowcase() {
 const orbCanvas = document.getElementById('orb-canvas');
 const orbWrap = document.getElementById('orb-wrap');
 const orbDot = document.getElementById('orb-dot');
@@ -52,6 +174,15 @@ let tokenSeq = 0;
 
 const prefetchedContexts = new Set();
 const hasAudioWorklet = typeof window !== 'undefined' && typeof window.AudioWorkletNode === 'function';
+
+const runtimeTools = createRuntimeToolDispatcher({
+  enabled: false,
+  project: currentApp,
+  fn: currentRoutingMode,
+  waitCapMs: DEFAULT_WAIT_CAP_MS,
+  isIdle: () => currentMode !== 'speaking',
+  speak: line => speakLine(line),
+});
 
 const demoPool = createEphemeralTokenPool({
   size: 2,
@@ -182,6 +313,7 @@ async function setMode(mode, { speakText = null, chime = false } = {}) {
     orb.setState({ connected: false, targetMode: 0, micEnergy: 0, aiEnergy: 0 });
     setToast('Session disconnected', 'Press down on the sphere to prefetch, then tap to open a live audio stream.');
     pushTrace('Session', 'Closed cleanly; 2-token ephemeral pool remains warm in background.');
+    runtimeTools.flushPending();
   } else if (mode === 'listening') {
     stopSpeech();
     if (chime || prevMode === 'idle') playChime(true);
@@ -198,6 +330,7 @@ async function setMode(mode, { speakText = null, chime = false } = {}) {
       : 'Listening · ElevenLabs Fallback';
     orb.setState({ connected: true, targetMode: 0 });
     setToast(`Listening · ${APP_BRIEFS[currentApp].label}`, APP_BRIEFS[currentApp].greeting);
+    runtimeTools.flushPending();
   } else if (mode === 'speaking') {
     if (prevMode === 'idle') playChime(true);
     const line = speakText || SPEAK_LINES[currentApp];
@@ -282,6 +415,7 @@ document.querySelectorAll('[data-app]').forEach(btn => {
     const prevKey = APP_BRIEFS[currentApp].contextKey;
     currentApp = btn.dataset.app;
     const nextKey = APP_BRIEFS[currentApp].contextKey;
+    runtimeTools.setScope({ project: currentApp, fn: currentRoutingMode });
     document.querySelectorAll('[data-app]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     updateTelemetryUI();
     pushTrace(
@@ -296,6 +430,7 @@ document.querySelectorAll('[data-routing-mode]').forEach(btn => {
   btn.addEventListener('click', () => {
     const prevMode = currentRoutingMode;
     currentRoutingMode = btn.dataset.routingMode;
+    runtimeTools.setScope({ project: currentApp, fn: currentRoutingMode });
     document.querySelectorAll('[data-routing-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     updateTelemetryUI();
     pushTrace(
@@ -348,3 +483,8 @@ demoPool.warm().then(() => {
   updateTelemetryUI();
   pushTrace('Ready', 'The sample voice service is ready. Press the voice button to prepare details from the selected view.');
 });
+}
+
+if (typeof document !== 'undefined') {
+  bootShowcase();
+}
